@@ -63,6 +63,7 @@ Area where website is displayed
       inset: 0;
       border-radius: var(--big-rounding);
       box-shadow: 0 0 0 25px var(--bg-col) !important;
+      clip-path: inset(0);
       pointer-events: none;
       /* Draw the content border here, above the page, so it follows the
          rounded corners instead of disappearing under the page. It uses the
