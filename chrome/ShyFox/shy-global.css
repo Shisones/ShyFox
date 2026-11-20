@@ -52,9 +52,7 @@ Area where website is displayed
     /* add rounded corners and outline to browser content */
     #tabbrowser-tabbox {
       border-radius: var(--big-rounding) !important;
-      /* the content border keeps the normal outline colour in private windows
-         too, so the corner border looks identical everywhere */
-      border: 1px solid var(--panel-background-color, var(--arrowpanel-background));
+      border: var(--outline);
       outline: none !important;
     }
     
@@ -68,9 +66,10 @@ Area where website is displayed
       clip-path: inset(0);
       pointer-events: none;
       /* Draw the content border here, above the page, so it follows the
-         rounded corners instead of disappearing under the page. Same colour
-         in private windows as in normal ones. */
-      border: 1px solid var(--panel-background-color, var(--arrowpanel-background));
+         rounded corners instead of disappearing under the page. It uses the
+         same var as #tabbrowser-tabbox, so private windows get their own
+         --private-col outline too. */
+      border: var(--outline);
     }
   }
   
