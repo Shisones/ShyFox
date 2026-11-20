@@ -12,6 +12,14 @@ Navigation bar on top of the window
   --navbar-real-wdt: var(--navbar-wdt);
 }
 
+/* Mirrors the navbar's fade so top-layer children (the urlbar results popover
+   escapes the navbar's opacity group) can fade with it, frame for frame. */
+@property --shy-nav-fade {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 /* if navbar is not hidden, this window is not floating popup and not in fullscreen video */
 #main-window:not(:is([titlepreface*="‌"], [titlepreface*="‍"])):not([popup-window], [chromehidden~="toolbar"]):not([inDOMFullscreen="true"]){
   /* set top margin to navbar height */
@@ -170,7 +178,8 @@ Navigation bar on top of the window
     #nav-bar-customization-target > *:not(#unified-extensions-button),
     #nav-bar-overflow-button
     {
-       transition: var(--transition) !important;
+       transition: var(--transition), --shy-nav-fade var(--trans-dur) ease-out !important;
+       --shy-nav-fade: 0;
        opacity: 0 !important;
     }
     
@@ -269,7 +278,7 @@ Navigation bar on top of the window
       outline: var(--shadow) !important;
       
       #nav-bar-customization-target > *:not([disabled]),
-      #nav-bar-overflow-button {opacity: 1 !important;}
+      #nav-bar-overflow-button {opacity: 1 !important; --shy-nav-fade: 1;}
 
       /* the hidden navbar must be usable: reveal the real URL bar and drop
          the decorative placeholder behind it */

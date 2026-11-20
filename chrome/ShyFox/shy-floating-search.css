@@ -124,6 +124,10 @@ results popover is positioned against the viewport instead of the navbar.
     margin: -11px 0 0 0 !important;
     width: 64vw !important;
     translate: none !important;
+    /* The results are a popover, so they live in the top layer and do not
+       inherit the navbar's opacity group. Use the value the navbar itself is
+       fading with so both are exactly in sync (1:1). */
+    opacity: var(--shy-nav-fade, 1) !important;
     border: var(--outline) !important;
     border-top: none !important;
     outline: none !important;
