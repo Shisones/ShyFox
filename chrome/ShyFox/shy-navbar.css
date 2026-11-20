@@ -217,6 +217,9 @@ Navigation bar on top of the window
       border-radius: var(--rounding);
       background-color: var(--bt-col);
       opacity: var(--hide-bar-opct);
+      /* decorative only: never steal hover from the nav-bar contents (the
+         line sits above the search bar while the navbar slides down) */
+      pointer-events: none;
     }
   }
   
