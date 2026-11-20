@@ -198,6 +198,9 @@ Navigation bar on top of the window
     &::before{
       content: "";
       position: absolute;
+      /* keep the line above the panel contents (including the search bar)
+         while the navbar slides out from under it */
+      z-index: 1;
       transition: var(--transition);
       
       top: calc(
