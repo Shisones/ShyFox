@@ -23,6 +23,16 @@ Styles for sidebar
 #main-window:not(:is([titlepreface*="᠎"], [titlepreface*="‍"])):not([popup-window], [chromehidden~="toolbar"]):not([inDOMFullscreen="true"]){
   /* set left margin to sidebar width */
   --left-margin: var(--sdbr-wdt) !important;
+
+  /* Windows turns every `-moz-window-dragging: drag` box into an OS titlebar
+     area. The left drag strip spans --left-margin, which here is the whole
+     sidebar, so the always-shown Sidebery panel became empty drag space and
+     could not be clicked. Remove that strip only while the sidebar is shown,
+     and only on Windows, so the hidden-sidebar drag border and Linux stay
+     as they were. */
+  @media (-moz-platform: windows) {
+    #navigator-toolbox::before {width: 0 !important;}
+  }
 }
 
 /* hide sidebar splitter */
