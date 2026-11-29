@@ -5,9 +5,8 @@
 @import url("ShyFox/content/shy-global-content.css");
 @import url("ShyFox/shy-variables.css");
 
-/* Hide scrollbars globally in content and extension pages (Sidebery,
-   about:addons, normal websites). Scrolling still works with wheel/keyboard. */
-* { scrollbar-width: none !important; }
+/* Scrollbars are left to the system (overlay scrollbars appear while scrolling
+   and fade when idle); they are intentionally not removed here. */
 
 /* Sidebery is loaded through the chrome webext-panels wrapper. That wrapper's
    html is plain light grey until the extension paints, which caused a white

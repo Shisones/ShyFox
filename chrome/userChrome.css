@@ -11,8 +11,9 @@
 @import url("ShyFox/shy-floating-search.css");
 @import url("ShyFox/shy-nova.css");
 
-/* Hide scrollbars globally (chrome UI). */
-* { scrollbar-width: none !important; }
+/* Keep the system scrollbars: on Linux/GTK they are overlay scrollbars that
+   appear while scrolling and fade out when idle. Do not set
+   `scrollbar-width: none` here, that removes them entirely. */
 
 /* Keep the root at Firefox's default font size so rem-based ShyFox spacing
    (--margin: 0.8rem) stays 12.8px. The old * rule also hit :root, which shrank
@@ -20,6 +21,16 @@
 *:not(:root) {
     font-size: 13px !important;
     font-family: "Inter Medium", "Inter", system-ui, sans-serif !important;
+}
+
+/* Windows draws min/max/close as glyphs from the Segoe icon font. The font
+   rule above would replace it and the glyphs would render as [OBJ] codepoint
+   boxes, so restore the icon font for the window controls. */
+@media (-moz-platform: windows) {
+  .titlebar-button {
+    font-family: "Segoe Fluent Icons", "Segoe MDL2 Assets", sans-serif !important;
+    font-size: 10px !important;
+  }
 }
 
 /* The sidebar web-extension host document is a chrome:// document, so
