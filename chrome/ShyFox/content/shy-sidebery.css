@@ -85,7 +85,7 @@ Styles for Sidebery extension
       {--n: 4; --m: 1.3;}
   
   /* audio icon */
-  .Tab[data-pin="true"] > .body > .audio { 
+  .Tab[data-pin="true"] .audio { 
     background: transparent !important;
     box-shadow: none !important;
     right: var(--audio-btn-round-margin) !important;
