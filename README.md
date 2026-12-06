@@ -13,7 +13,7 @@
 
 > This is my personal fork of Shyfox by Naezr. some settings might be changed or replaced
 >
-> **Firefox 160 / Nova:** this checkout is the working setup. See [`FIREFOX-160-NOTES.md`](FIREFOX-160-NOTES.md) for the compatibility changes; `user.js` and `sidebery-settings.json` are the matching prefs/settings.
+> **Firefox 160–161 / Nova:** this checkout is the working setup. See [`FIREFOX-160-NOTES.md`](FIREFOX-160-NOTES.md) for the compatibility changes; `user.js` and `sidebery-settings.json` are the matching prefs/settings.
 <details><summary>Personal Tweaks</summary>
 
 <br/>
@@ -21,20 +21,45 @@
 Personal:
 - Changed sidebar width to `275px`
 - Changed Accent to `#5E81AC`
+- Increased corner rounding (`--rounding: 10px`, `--big-rounding: 12.5px`)
+- Flat `#252a33` new-tab wallpaper (unused wallpapers removed) and invisible new-tab backdrop
+- Cross-device sync: `user.js` (all non-sensitive `shyfox.*` & UI prefs) and `sidebery-settings.json` (Sidebery 5.7.0 + `sidebarCSS`)
 
-Patches:
+Patches (not in upstream Naezr ShyFox 3.8.1):
+
+**Earlier compatibility & community fixes**
 - Changed `moz-bool-pref` to `moz-pref` for context menu not working
 - Fixes [Naezr/242](https://github.com/Naezr/ShyFox/issues/242) Sidebar issue
 - Fixes [Naezr/238](https://github.com/Naezr/ShyFox/issues/238) New tab (somewhat)
 - Fixes [Naezr/237](https://github.com/Naezr/ShyFox/issues/237) Searchbar shadow issue
 - Fixes the annoying colorscheme not matching since Dec 2024 Firefox update
-- Fixes [Naezr/206](https://github.com/Naezr/ShyFox/issues/237) Alert box overflow
-- Added [hazyfossa/commit7c4769e
-](https://github.com/hazyfossa/ShyFox/commit/7c4769e6f1deb57d1d347f7836b08a0eca5b15ca) (fix context menu hover)
+- Fixes [Naezr/206](https://github.com/Naezr/ShyFox/issues/206) Alert box overflow
+- Added [hazyfossa/commit7c4769e](https://github.com/hazyfossa/ShyFox/commit/7c4769e6f1deb57d1d347f7836b08a0eca5b15ca) (fix context menu hover)
+
+**Firefox 156–161 / Nova compatibility**
+- Full Firefox 160 / Nova support (`shy-nova.css`, see [`FIREFOX-160-NOTES.md`](FIREFOX-160-NOTES.md)): replaced removed `chromehidden=""` and boolean `="true"` XUL selectors, updated renamed Nova theme variables, adapted floating search to `<moz-urlbar>` custom element classes, replaced `#appcontent`, force-disabled native vertical tabs / sidebar revamp, and fixed `[sidebar-positionend]` detection
+- Removed doubled 1px Nova `.browserContainer` border and drew the rounded content border above the page (clipped to the content area), fixing the 1px corner discoloration while keeping the private-window border color
+- Restored native overlay scrollbars and Windows Segoe Fluent window-control glyphs (`userChrome.css` / `userContent.css`)
+
+**Sidebar, Sidebery & First-paint polish**
+- Eliminated cold-start first-paint color clashes: removed hardcoded `#2b2a33` purple flashes in `webext-panels.xhtml`, `about:blank`, `shy-sidebery.css`, and `user.js`; stopped stacking translucent `--tb-col` across nested sidebar/bookmarks layers (`#sidebar-box`, `.sidebar-browser-stack`, `#sidebar`, `#PersonalToolbar`); and kept the `[busy]` URL bar loading gradient uniform over `--toolbar-field-background-color`
+- Dropped the sidebar-wide drag strip on every platform when the sidebar is shown so always-shown Sidebery stays clickable (including on Windows)
+- Placed the bookmarks toolbar behind the hidden sidebar indicator line
+- Sidebery pinned tabs: centered enlarged favicons, sized tiles from panel width (fixing scrollbar drift), and showed only the audio icon on pinned tabs
+
+**Navbar, Toolbar & Floating Search**
+- Floating search: kept above the sidebar, removed background tint, aligned results popover with the bar, matched border/shadow, and synced results opacity with the navbar fade
+- Hidden navbar indicator line: kept above the search bar without stealing hover (`pointer-events: none`)
+- Right toolbar: equalised item/highlight boxes (`45×40` / `32×32`), hidden-toolbar vertical insets, and tightened separator spacing
+
+**Firefox 161 Menu & Extension Icons**
+- Kept native menu icon sizing in compact menus
+- Replaced legacy `.menu-iconic-icon` with `.menu-iconic-icon, .menu-icon` for Firefox 161 so native colored extension icons no longer render over ShyFox monochrome SVGs, and aligned `.webextension-menuitem > .menu-icon` with built-in context menu items
+- Added missing Firefox 161 icons: Move Section to Mini Window (`#context-use-mini-window`), Open Link in Split View (`#context-openlinkinsplitview`), and AppMenu Tab groups (`#appMenu-tab-groups-button`); fixed missing `#` on `#context-openlinkincontainertab`
+- Added 16×16 `context-fill` monochrome SVGs (context menu + toolbar) for FoxyProxy (`foxyproxy.svg`), Torii Image Translator (`torii.svg`), and Plasma Integration (`plasma-integration.svg`), and broadened the uBlock Origin context menu selector
 
 Want to patch:
 - Shy findbar doesn't work, can't click on the searchbar :(
-- Corners of page is not perfect, it has 1 px of discoloration :(
 
 </details>
 
