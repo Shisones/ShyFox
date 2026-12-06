@@ -31,7 +31,7 @@ user_pref("browser.tabs.inTitlebar", 1);
 // Force a dark background in the content viewer itself. This is what paints
 // before a page (or the Sidebery sidebar) has loaded its own background, and
 // is the official pref for the blank-page colour.
-user_pref("browser.display.background_color", "#2b2a33");
+user_pref("browser.display.background_color", "#191919");
 user_pref("browser.display.use_system_colors", false);
 
 // Sidebery ships a light-dark() background based on the content colour scheme.

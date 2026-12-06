@@ -66,9 +66,12 @@ Styles for sidebar
   }
 }
 
-/* The sidebar page paints the panel. The backing lives inside the rounded
-   panel only, so it can never paint outside it. */
-#sidebar,
+/* The sidebar page paints the panel. Paint --tb-col on a single layer over
+   #sidebar-box's opaque --bg-col so translucent themes (e.g. rgba toolbar)
+   never stack multiple alpha layers into a lighter grey on first paint. */
+#sidebar {
+  background-color: transparent !important;
+}
 #sidebar-box > .sidebar-browser-stack {
   background-color: var(--tb-col) !important;
 }
@@ -84,11 +87,11 @@ Styles for sidebar
   overflow: clip !important;
 }
 
-/* The bookmarks toolbar is the sidebar's top strip: displacement uses the
-   sidebar box transition; the whole bar fades with the Sidebery stack
-   transition (opacity, same duration/easing), and its colour is fixed. */
+/* The bookmarks toolbar is the sidebar's top strip: transparent when shown
+   (matching #nav-bar and #TabsToolbar so translucent --tb-col does not double
+   up over the header), and opaque when floating in the hidden+hover state. */
 #PersonalToolbar {
-  background-color: var(--tb-col) !important;
+  background-color: transparent !important;
   transition:
     background-color 0s,
     border-radius var(--trans-dur) ease-out,
@@ -119,10 +122,10 @@ Styles for sidebar
      that made the Sidebery content's left inset larger than its right inset. */
   padding-inline: 0 !important;
 
-  /* The box corner/patch must be the toolbar colour. No box border here:
-     its top edge drew the horizontal line above the panel. The panel outline
-     is provided by the hover state. */
-  background-color: var(--tb-col) !important;
+  /* Opaque frame base under .sidebar-browser-stack's single --tb-col layer.
+     No box border here: its top edge drew the horizontal line above the panel.
+     The panel outline is provided by the hover state. */
+  background-color: var(--bg-col) !important;
   border: none !important;
   /* always-on sidebar is square; the hidden/hover panel keeps its rounded
      box radius (set in the hidden block) */
@@ -296,10 +299,10 @@ Styles for sidebar
   /* add rounded corners to sidebar content */
   #sidebar {border-radius: var(--big-rounding) !important;}
 
-  /* Backdrop behind the page only (first-paint workaround). The containers
-     stay transparent so the panel colour cannot spill outside the panel. */
+  /* Keep #sidebar transparent so .sidebar-browser-stack owns the single
+     theme backing without flashing --pp-col or stacking translucent alpha. */
   #sidebar {
-    background-color: var(--pp-col) !important;
+    background-color: transparent !important;
   }
   
   /* styles for bookmarks */
@@ -348,7 +351,7 @@ Styles for sidebar
         + 1px
       ) !important;
       
-      background-color: var(--tb-col) !important;
+      background-color: var(--bg-col) !important;
       border: var(--outline) !important;
       outline: var(--shadow) !important;
             
@@ -359,7 +362,7 @@ Styles for sidebar
 
     /* the bookmarks toolbar is a theme panel, not a Sidebery panel */
     #PersonalToolbar {
-      background-color: var(--tb-col) !important;
+      background: linear-gradient(var(--tb-col), var(--tb-col)), var(--bg-col) !important;
       /* opaque instantly on the way in; the hidden state owns the fade out */
       transition:
         background-color 0s,
@@ -529,10 +532,10 @@ Styles when Sidebery is not opened
   /* add rounded corners to sidebar content */
   #sidebar {border-radius: var(--big-rounding) !important;}
 
-  /* Backdrop behind the page only (first-paint workaround). The containers
-     stay transparent so the panel colour cannot spill outside the panel. */
+  /* Keep #sidebar transparent so .sidebar-browser-stack owns the single
+     theme backing without flashing --pp-col or stacking translucent alpha. */
   #sidebar {
-    background-color: var(--pp-col) !important;
+    background-color: transparent !important;
   }
   
   /* sidebar on left (native tabs disabled, default) */

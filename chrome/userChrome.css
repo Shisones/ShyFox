@@ -34,10 +34,11 @@
 }
 
 /* The sidebar web-extension host document is a chrome:// document, so
-   userContent.css cannot reach it. Paint it with the toolbar colour literally
-   so its very first frame is never white (-moz-dialog can be white). */
+   userContent.css cannot reach it. Keep it transparent so #sidebar-box's
+   active theme backing shows through cleanly on first paint (no white flash
+   and no hardcoded color mismatch). */
 @-moz-document url("chrome://browser/content/webext-panels.xhtml") {
   html, body, #webextpanels-window, #webext-panels-stack, #webext-panels-browser {
-    background-color: #2b2a33 !important;
+    background-color: transparent !important;
   }
 }

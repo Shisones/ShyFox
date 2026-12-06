@@ -17,8 +17,10 @@
   }
 }
 
-/* The blank document a sidebar/web-extension browser starts with. Use the
-   toolbar colour so it can never flash white. */
+/* The blank document a browser tab starts with. Use neutral dark charcoal
+   in dark mode so it never flashes white or purple-tinted #2b2a33. */
 @-moz-document url("about:blank") {
-  html, body { background-color: #2b2a33 !important; }
+  @media (prefers-color-scheme: dark) {
+    html, body { background-color: #191919 !important; }
+  }
 }

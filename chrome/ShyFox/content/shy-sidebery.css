@@ -10,9 +10,9 @@ Styles for Sidebery extension
 
 @-moz-document regexp("^moz-extension://.*?/sidebar/sidebar.html"){ /* wrap start */
 
-  /* First paint of the Sidebery document before its app/theme exists. Use the
-     toolbar colour literally: -moz-dialog follows the OS and can be white. */
-  html { background-color: #2b2a33 !important; }
+  /* Let Sidebery's own light-dark(#eee, #333) first-paint background apply
+     instead of forcing a hardcoded purple #2b2a33 that clashes with neutral
+     dark themes. */
 
   #root.root {
     --frame-bg: var(--toolbar-bg) !important;
