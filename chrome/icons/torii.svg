@@ -1,0 +1,9 @@
+<!-- Monochrome Torii icon for ShyFox -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="context-fill" fill-opacity="context-fill-opacity">
+  <path d="M1.1 2.1C4.6 3.3 11.4 3.3 14.9 2.1a.55.55 0 0 1 .7.72l-.65 1.58a.8.8 0 0 1-.52.46c-3.7.92-9.16.92-12.86 0a.8.8 0 0 1-.52-.46L.4 2.82a.55.55 0 0 1 .7-.72Z"/>
+  <path d="M2.2 6.75h11.6a.55.55 0 0 1 .55.55v.6a.55.55 0 0 1-.55.55H2.2a.55.55 0 0 1-.55-.55v-.6a.55.55 0 0 1 .55-.55Z"/>
+  <path d="M7.15 4.9h1.7v2.2h-1.7z"/>
+  <path d="M3.7 4.7h1.65v9.8H3.7zM10.65 4.7h1.65v9.8h-1.65z"/>
+  <rect x="3.1" y="13.2" width="2.85" height="1.5" rx="0.4"/>
+  <rect x="10.05" y="13.2" width="2.85" height="1.5" rx="0.4"/>
+</svg>

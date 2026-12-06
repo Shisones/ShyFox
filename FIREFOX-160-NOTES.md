@@ -120,6 +120,30 @@ you ever replace `chrome/` with a fresh ShyFox download.
   button vertically centred, opaque panel background, theme outline/shadow,
   left-aligned input text, dimmed content behind.
 
+## Firefox 161 menu & extension icon fixes
+
+- **WebExtension context menu icons (`.menu-icon`):** Firefox 161 replaced
+  `.menu-iconic-icon` with `.menu-icon`, which caused native colored extension
+  icons to render on top of ShyFox monochrome SVGs (e.g. uBlock Origin).
+  `shy-icons.css` now hides both `.menu-iconic-icon` and `.menu-icon` when
+  replacing extension context menu icons, and aligns `.webextension-menuitem > .menu-icon`
+  with all other context menu items.
+- **Custom monochrome SVGs:** Added `chrome/icons/foxyproxy.svg`,
+  `chrome/icons/torii.svg`, and `chrome/icons/plasma-integration.svg`
+  (all 16×16 `context-fill`) for FoxyProxy, Torii Image Translator, and
+  Plasma Integration in both context menus and toolbars, and broadened the
+  uBlock Origin context menu selector.
+- **New Firefox 161 menu icons:**
+  - `#context-use-mini-window` ("Move Section to Mini Window") →
+    `chrome://browser/content/miniwindow/assets/mini-window.svg`
+  - `#context-openlinkinsplitview` ("Open Link in Split View") →
+    `chrome://browser/skin/split-view-right-16.svg`
+  - `#appMenu-tab-groups-button` ("Tab groups") →
+    `chrome://browser/skin/tabbrowser/tab-groups.svg`
+- **Cross-device sync:** Synced all non-sensitive `shyfox.*` and UI preferences
+  into `user.js` and updated `sidebery-settings.json` to Sidebery 5.7.0
+  (including `sidebarCSS`).
+
 ## Manual steps after a restart
 
 These are extension settings, not CSS:
