@@ -356,33 +356,48 @@ Monochrome icons for some extensions
   #BMB_bookmarksPopup,
   #toolbar-menubar menupopup,
   #PlacesToolbar menupopup
-) :is(menuitem, menu){
-  
-  /* icons color and position */
-  fill: currentColor !important;
-  fill-opacity: var(--toolbarbutton-icon-fill-opacity, 1) !important;
-  -moz-context-properties: fill, fill-opacity, stroke !important;
-  background-repeat: no-repeat !important;
-  background-position-x: 5px !important;
-  background-position-y: center !important;
-  background-size: 16px !important;
-  
-  /* various paddings/margins tweaks */
-  &:not(.menuitem-iconic, .menu-iconic, [type="checkbox"], [type="radio"]) > label {margin-inline-start: 21px !important;}
+) {
+  :is(menuitem, menu){
+    /* icons color and position */
+    fill: currentColor !important;
+    fill-opacity: var(--toolbarbutton-icon-fill-opacity, 1) !important;
+    -moz-context-properties: fill, fill-opacity, stroke !important;
+    background-repeat: no-repeat !important;
+    background-position-x: 5px !important;
+    background-position-y: center !important;
+    background-size: 16px !important;
 
-  .menu-iconic-left{
-    width: 22px !important;
-    padding-inline-end: 6px !important;
-    margin-inline: 0px !important;
+    /* various paddings/margins tweaks */
+    &:not(.menuitem-iconic, .menu-iconic, [image], [type="checkbox"], [type="radio"], [checked]) > label {margin-inline-start: 21px !important;}
+
+    .menu-iconic-left{
+      width: 22px !important;
+      padding-inline-end: 6px !important;
+      margin-inline: 0px !important;
+    }
+
+    .menu-iconic-text {margin-inline-start: -1px !important;}
+    &:not(:is(menu, [acceltext])) {padding-right: 0px !important;}
   }
 
-  &.webextension-menuitem > .menu-icon {
+  /* Align native .menu-icon (checkboxes, radios, favicons, extensions, and
+     [needsgutter] placeholders) with ShyFox's 5px background-image icon column
+     without affecting #context-navigation menugroup buttons. */
+  & > :is(menuitem, menu) > .menu-icon,
+  menupopup > :is(menuitem, menu) > .menu-icon {
     margin-inline-start: -5px !important;
     margin-inline-end: 9px !important;
   }
-  
-  .menu-iconic-text {margin-inline-start: -1px !important;}
-  &:not(:is(menu, [acceltext])) {padding-right: 0px !important;}
+
+  /* On Linux/Windows, menupopup[needsgutter] already renders a 16px .menu-icon
+     slot on every row; drop the extra 21px label indent so plain items line up
+     with checkbox, radio, and iconic items instead of double-indenting. */
+  @media (-moz-platform: linux) or (-moz-platform: windows) {
+    &[needsgutter] > :is(menuitem, menu) > :is(.menu-text, .menu-highlightable-text),
+    menupopup[needsgutter] > :is(menuitem, menu) > :is(.menu-text, .menu-highlightable-text) {
+      margin-inline-start: 1px !important;
+    }
+  }
 }
 
 @media -moz-pref("shyfox.enable.context.menu.icons") {
@@ -493,6 +508,8 @@ Monochrome icons for some extensions
     .customize-context-reportExtension, .unified-extensions-context-menu-report-extension {background-image: url("chrome://global/skin/icons/warning.svg") !important;}
     .customize-context-moveToPanel {background-image: url("../icons/pin-tab.svg") !important;}
     .customize-context-removeFromToolbar {background-image: url("../icons/trash.svg") !important;}
+    #toolbar-context-toggle-vertical-tabs {background-image: url("chrome://browser/skin/sidebar-expanded.svg") !important;}
+    #toolbar-context-customize-sidebar {background-image: url("chrome://global/skin/icons/settings.svg") !important;}
     #toggle_PersonalToolbar {background-image: url("../icons/bookmarks-toolbar-alt.svg") !important;}
     .viewCustomizeToolbar {background-image: url("chrome://browser/skin/customize.svg") !important;}
     
