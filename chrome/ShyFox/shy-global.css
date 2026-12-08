@@ -210,7 +210,7 @@ Styles for dialogs e.g. "confirm deleting extension"
 
 .dialogTemplate{
   background-color: transparent !important;
-  :before{
+  &::before{
     content: "";
     position: fixed;
     z-index: -1;
@@ -561,7 +561,6 @@ File Edit View History Bookmarks Tools Help
 
 #navigator-toolbox:-moz-window-inactive {
   background-color: initial !important;
-  color: initial !important;
 }
 
 /* remove annoying line at the top of the window */
@@ -571,8 +570,8 @@ File Edit View History Bookmarks Tools Help
   z-index: 3;
 }
 
-/* weird margin fix */
-#tabbrowser-tabpanels {
+/* weird margin fix (preserve Firefox letterboxing margins when enabled) */
+#tabbrowser-tabpanels:not(.letterboxing) {
   & browser[type="content"] {
     margin: 0 !important;
   }

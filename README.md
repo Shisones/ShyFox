@@ -33,7 +33,9 @@ Patches (not in upstream Naezr ShyFox 3.8.1):
 - Fixes [Naezr/238](https://github.com/Naezr/ShyFox/issues/238) New tab (somewhat)
 - Fixes [Naezr/237](https://github.com/Naezr/ShyFox/issues/237) Searchbar shadow issue
 - Fixes the annoying colorscheme not matching since Dec 2024 Firefox update
-- Fixes [Naezr/206](https://github.com/Naezr/ShyFox/issues/206) Alert box overflow
+- Fixes [Naezr/194](https://github.com/Naezr/ShyFox/issues/194) / [Naezr/206](https://github.com/Naezr/ShyFox/issues/206) modal alert & download-close dialog backdrop (fixed `.dialogTemplate :before` → `&::before`)
+- Fixes [Naezr/196](https://github.com/Naezr/ShyFox/issues/196) window controls turning white when unfocused (removed `color: initial` on inactive toolbox and synced `.titlebar-buttonbox-container` opacity with `--dyn-opct`)
+- Fixes [Naezr/202](https://github.com/Naezr/ShyFox/issues/202) Firefox letterboxing (`privacy.resistFingerprinting.letterboxing`) preserved via `#tabbrowser-tabpanels:not(.letterboxing)`
 - Added [hazyfossa/commit7c4769e](https://github.com/hazyfossa/ShyFox/commit/7c4769e6f1deb57d1d347f7836b08a0eca5b15ca) (fix context menu hover)
 
 **Firefox 156–161 / Nova compatibility**
@@ -49,7 +51,7 @@ Patches (not in upstream Naezr ShyFox 3.8.1):
 - Sidebery pinned tabs: centered enlarged favicons, sized tiles from panel width (fixing scrollbar drift), and showed only the audio icon on pinned tabs
 
 **Navbar, Toolbar & Floating Search**
-- Floating search: kept above the sidebar, removed background tint, aligned results popover with the bar, matched border/shadow, and synced results opacity with the navbar fade
+- Floating search: kept above the sidebar, removed background tint, aligned results popover with the bar, matched border/shadow, synced results opacity with the navbar fade, and replaced `#urlbar { visibility: collapse }` with `opacity: 0; pointer-events: none` so `Ctrl+L` / `Alt+D` works on the first press in clean mode and hidden navbar (fixes [Naezr/213](https://github.com/Naezr/ShyFox/issues/213), [Naezr/226](https://github.com/Naezr/ShyFox/issues/226), [Naezr/233](https://github.com/Naezr/ShyFox/issues/233))
 - Hidden navbar indicator line: kept above the search bar without stealing hover (`pointer-events: none`)
 - URL bar loading progress: fitted `--shy-color` progress highlight strictly to `.urlbar-background` (mixed over `--toolbar-field-background-color`) in both shown and hidden-hover navbar states, kept `#nav-bar::before` line progress when parked, and removed `#nav-bar::after` full-panel spill
 - Findbar (`Ctrl+F`): normalized previous/next/close buttons to aligned `28×28` boxes with uniform `4px` gaps (fixing Firefox 161 Nova button overlap) and opaque `--tb-solid` backing
