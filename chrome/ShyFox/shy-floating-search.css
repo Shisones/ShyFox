@@ -34,6 +34,7 @@ results popover is positioned against the viewport instead of the navbar.
     overflow: visible !important;
     visibility: visible !important;
     opacity: 1 !important;
+    pointer-events: auto !important;
     z-index: 999999 !important;
 
     --urlbar-height: 50px !important;
@@ -82,11 +83,6 @@ results popover is positioned against the viewport instead of the navbar.
       height: 28px !important;
       margin-block: calc((50px - 28px) / 2) !important;
     }
-  }
-
-  /* Hide the navbar's fake URL field while the real one is floated. */
-  #main-window:has(#urlbar:is([focused], [open])) #urlbar-container::before {
-    opacity: 0 !important;
   }
 
   /* While the floating search is open it must paint above the sidebar/Sidebery

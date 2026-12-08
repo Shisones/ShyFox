@@ -229,17 +229,11 @@ Navigation bar on top of the window
     ) !important;
   }
   
-  /* hotfix */
+  /* Keep #urlbar focusable at rest (visibility: collapse blocks Ctrl+L / Alt+D
+     on the first press in Gecko) while staying invisible and non-interactive. */
   #urlbar{
-    visibility: collapse;
-  }
-
-  #urlbar-container::before {
-    content: "";
-    width: 100%;
-    height: 100%;
-    border-radius: var(--rounding);
-    background-color: var(--toolbar-field-background-color);
+    opacity: 0;
+    pointer-events: none;
   }
   
   
@@ -265,19 +259,15 @@ Navigation bar on top of the window
       #nav-bar-customization-target > *:not([disabled]),
       #nav-bar-overflow-button {opacity: 1 !important; --shy-nav-fade: 1;}
 
-      /* the hidden navbar must be usable: reveal the real URL bar and drop
-         the decorative placeholder behind it */
+      /* reveal the URL bar and make it interactive on hover/focus */
       #urlbar {
-        visibility: visible !important;
         opacity: 1 !important;
+        pointer-events: auto !important;
       }
       /* only the resting bar takes the container width; once focused/open the
          floating-search rule owns the width (64vw) */
       #urlbar:not(:is([focused], [open])) {
         width: auto !important;
-      }
-      #urlbar-container::before {
-        display: none !important;
       }
       #nav-bar-customization-target > *[disabled] {opacity: 0.5 !important;}
       
