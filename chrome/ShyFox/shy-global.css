@@ -332,6 +332,10 @@ Apply theme colors to context menus and menubar
 #placesContext, #placesContext menupopup,
 #downloadsContextMenu, #downloadsContextMenu menupopup,
 #split-view-menu,
+#tabContextMenu, #tabContextMenu menupopup,
+#BMB_bookmarksPopup, #BMB_bookmarksPopup menupopup,
+#PlacesToolbar menupopup,
+.textbox-contextmenu,
 #sidebarMenu-popup, #PopupSearchAutoComplete,
 :is(#back-button, #forward-button) menupopup,
 #permission-popup-menulist menupopup
