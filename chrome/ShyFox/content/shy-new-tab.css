@@ -127,10 +127,10 @@ Styles for new tab
   }
   
   
-  /* central box */
+  /* central box (flexible vertical centering avoids scrollbar overflow — fixes Naezr/209) */
   main{
-    margin-top: 15% !important;
-    height: 50%;
+    margin-block: auto !important;
+    height: auto !important;
     background-color: var(--tr-col);
     border-radius: var(--giant-rounding);
   }

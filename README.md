@@ -29,14 +29,35 @@ Patches (not in upstream Naezr ShyFox 3.8.1):
 
 **Earlier compatibility & community fixes**
 - Changed `moz-bool-pref` to `moz-pref` for context menu not working
-- Fixes [Naezr/242](https://github.com/Naezr/ShyFox/issues/242) Sidebar issue
-- Fixes [Naezr/238](https://github.com/Naezr/ShyFox/issues/238) New tab (somewhat)
-- Fixes [Naezr/237](https://github.com/Naezr/ShyFox/issues/237) Searchbar shadow issue
 - Fixes the annoying colorscheme not matching since Dec 2024 Firefox update
 - Fixes [Naezr/194](https://github.com/Naezr/ShyFox/issues/194) / [Naezr/206](https://github.com/Naezr/ShyFox/issues/206) modal alert & download-close dialog backdrop (fixed `.dialogTemplate :before` → `&::before`)
 - Fixes [Naezr/196](https://github.com/Naezr/ShyFox/issues/196) window controls turning white when unfocused (removed `color: initial` on inactive toolbox and synced `.titlebar-buttonbox-container` opacity with `--dyn-opct`)
+- Fixes [Naezr/198](https://github.com/Naezr/ShyFox/issues/198) Picture-in-Picture controls & drag-bar bleed (scoped `#browser`, `#browser::before`/`::after` drag strips, rounded controls, and `*` border reset with `:root:not([windowtype="Toolkit:PictureInPicture"])`)
 - Fixes [Naezr/202](https://github.com/Naezr/ShyFox/issues/202) Firefox letterboxing (`privacy.resistFingerprinting.letterboxing`) preserved via `#tabbrowser-tabpanels:not(.letterboxing)`
+- Fixes [Naezr/209](https://github.com/Naezr/ShyFox/issues/209) New Tab vertical scrollbar / overflow (`margin-block: auto; height: auto` on `main`)
+- Fixes [Naezr/220](https://github.com/Naezr/ShyFox/issues/220) hidden panel hover trigger bleeding `9px` into floating windows (`--panel-hide-ldg: 0px` outside fullscreen)
 - Added [hazyfossa/commit7c4769e](https://github.com/hazyfossa/ShyFox/commit/7c4769e6f1deb57d1d347f7836b08a0eca5b15ca) (fix context menu hover)
+
+**Upstream `Naezr/ShyFox` issues fixed in this fork**
+| Upstream | Issue | Fix |
+|---|---|---|
+| [#63](https://github.com/Naezr/ShyFox/issues/63), [#117](https://github.com/Naezr/ShyFox/issues/117), [#178](https://github.com/Naezr/ShyFox/issues/178) | Sidebery / results overlapping floating search bar | Raised `#navigator-toolbox` z-index while search is open and aligned `.urlbarView` flush below `.urlbar-background` |
+| [#149](https://github.com/Naezr/ShyFox/issues/149) | Windows sidebar tabs unclickable when bookmarks bar is off | Dropped sidebar-wide window drag strip when sidebar is visible |
+| [#187](https://github.com/Naezr/ShyFox/issues/187), [#208](https://github.com/Naezr/ShyFox/issues/208), [#211](https://github.com/Naezr/ShyFox/issues/211) | URL bar width glitch, misalignment, and hover flicker | Adapted `<moz-urlbar>` width/positioning and replaced `visibility: collapse` toggle |
+| [#190](https://github.com/Naezr/ShyFox/issues/190) | URL bar dropdown clipped when floating search is disabled | Removed Nova `8px` top overhang and aligned `.urlbarView` when `shyfox.disable.floating.search` is `true` |
+| [#194](https://github.com/Naezr/ShyFox/issues/194), [#206](https://github.com/Naezr/ShyFox/issues/206) ([PR #219](https://github.com/Naezr/ShyFox/pull/219)) | Broken modal alert / private-window close-with-downloads dialog | Fixed `.dialogTemplate :before` → `&::before` |
+| [#196](https://github.com/Naezr/ShyFox/issues/196) | Window control buttons turn white when window is unfocused | Removed `color: initial` on inactive toolbox and synced `.titlebar-buttonbox-container` opacity |
+| [#198](https://github.com/Naezr/ShyFox/issues/198) | Picture-in-Picture missing controls / broken double-click fullscreen | Scoped `#browser` z-index, background, drag-bar pseudo-elements, and global control overrides away from `Toolkit:PictureInPicture` |
+| [#202](https://github.com/Naezr/ShyFox/issues/202) | ShyFox breaks Firefox RFP letterboxing | Scoped content `margin: 0` to `#tabbrowser-tabpanels:not(.letterboxing)` |
+| [#209](https://github.com/Naezr/ShyFox/issues/209), [#238](https://github.com/Naezr/ShyFox/issues/238) | New Tab shortcuts overflow / vertical scrollbar | Flexible `main` vertical centering (`margin-block: auto; height: auto`) |
+| [#210](https://github.com/Naezr/ShyFox/issues/210) | Bookmarks toolbar stuck behind pages / sidebar | Fixed `#PersonalToolbar` z-index and indicator stacking |
+| [#213](https://github.com/Naezr/ShyFox/issues/213), [#226](https://github.com/Naezr/ShyFox/issues/226), [#233](https://github.com/Naezr/ShyFox/issues/233) | URL bar fails to focus on first `Ctrl+L` / `Alt+D`, dead-key/tilde, or New Tab handoff | Replaced `#urlbar { visibility: collapse }` with `opacity: 0; pointer-events: none` |
+| [#220](https://github.com/Naezr/ShyFox/issues/220) | Hidden sidebar/panel hover hitbox bleeds into floating window pages | Set `--panel-hide-ldg: 0px` outside fullscreen |
+| [#237](https://github.com/Naezr/ShyFox/issues/237) ([PR #240](https://github.com/Naezr/ShyFox/pull/240)) | URL bar shadow / seam line glitch | Matched floating search shadow and cleared `.urlbarView-background` seam |
+| [#242](https://github.com/Naezr/ShyFox/issues/242) ([PR #243](https://github.com/Naezr/ShyFox/pull/243)) | Firefox 137+ sidebar/toolbar visibility & revamp breakage | Forced z-index layering and disabled native sidebar revamp / vertical tabs overlap |
+| [#244](https://github.com/Naezr/ShyFox/issues/244) | Extension icons not adapting to monochrome theme | Updated `.menu-iconic-icon, .menu-icon` rules for Firefox 161 and added monochrome SVGs |
+| [PR #249](https://github.com/Naezr/ShyFox/pull/249) | Toolbar color & translucent overlay clashes | Eliminated stacked alpha and added `--tb-solid` opaque overlay backing |
+| [PR #250](https://github.com/Naezr/ShyFox/pull/250) | Firefox 156+ UI disappears (`chromehidden` attribute removed) | Full Firefox 156–161 / Nova selector migration (`shy-nova.css`) |
 
 **Firefox 156–161 / Nova compatibility**
 - Full Firefox 160 / Nova support (`shy-nova.css`, see [`FIREFOX-160-NOTES.md`](FIREFOX-160-NOTES.md)): replaced removed `chromehidden=""` and boolean `="true"` XUL selectors, updated renamed Nova theme variables, adapted floating search to `<moz-urlbar>` custom element classes, replaced `#appcontent`, force-disabled native vertical tabs / sidebar revamp, and fixed `[sidebar-positionend]` detection

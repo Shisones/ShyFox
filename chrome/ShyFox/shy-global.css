@@ -10,7 +10,7 @@ Area where website is displayed
 */
 
 /* set background color */
-.browserStack, #browser, .browserContainer {background: var(--bg-col)}
+:root:not([windowtype="Toolkit:PictureInPicture"]) :is(.browserStack, #browser, .browserContainer) {background: var(--bg-col)}
 
 #browser #tabbrowser-tabbox {
   /* shift website content relative to panels */
@@ -35,9 +35,11 @@ Area where website is displayed
   --margin: 0px !important;
 }
 
-/* some z-index */
-#navigator-toolbox {z-index: 2 !important;}
-#browser {z-index: auto !important;}
+/* some z-index (skip PiP windows, which also use <browser id="browser"> — fixes Naezr/198) */
+:root:not([windowtype="Toolkit:PictureInPicture"]) {
+  #navigator-toolbox {z-index: 2 !important;}
+  #browser {z-index: auto !important;}
+}
 
 /* if it not fullscreen video or floating window */
 #main-window:not([inDOMFullscreen="true"]):not([popup-window], [chromehidden~="toolbar"]){
@@ -93,48 +95,49 @@ Area where website is displayed
 #main-window[privatebrowsingmode="temporary"]
 {--outline: 1px solid var(--private-col) !important;}
 
-/* drag window using border */
+/* drag window using border (skip PiP windows — fixes Naezr/198) */
+:root:not([windowtype="Toolkit:PictureInPicture"]) {
+  /* shared */
+  #browser::before,
+  #browser::after,
+  #navigator-toolbox::before,
+  #navigator-toolbox::after
+  {
+    position: fixed;
+    pointer-events: none;
+    -moz-window-dragging: drag;
+      
+    content: "";
+    background-color: var(--debug-col-2);
+  }
 
-/* shared */
-#browser::before,
-#browser::after,
-#navigator-toolbox::before,
-#navigator-toolbox::after
-{
-  position: fixed;
-  pointer-events: none;
-  -moz-window-dragging: drag;
-    
-  content: "";
-  background-color: var(--debug-col-2);
-}
+  /* top */
+  #browser::after {
+    height: calc(var(--top-margin) + 2px);
+    top: -1px;
+    width: 100vw;
+  }
 
-/* top */
-#browser::after {
-  height: calc(var(--top-margin) + 2px);
-  top: -1px;
-  width: 100vw;
-}
+  /* bottom */
+  #browser::before {
+    height: calc(var(--bottom-margin) + 2px);
+    bottom: -1px;
+    width: 100vw;
+  }
 
-/* bottom */
-#browser::before {
-  height: calc(var(--bottom-margin) + 2px);
-  bottom: -1px;
-  width: 100vw;
-}
+  /* left */
+  #navigator-toolbox::before{
+    width: calc(var(--left-margin) + 2px);
+    left: -1px;
+    height: 100vh;
+  }
 
-/* left */
-#navigator-toolbox::before{
-  width: calc(var(--left-margin) + 2px);
-  left: -1px;
-  height: 100vh;
-}
-
-/* right */
-#navigator-toolbox::after{
-  width: calc(var(--right-margin) + 2px);
-  right: -1px;
-  height: 100vh;
+  /* right */
+  #navigator-toolbox::after{
+    width: calc(var(--right-margin) + 2px);
+    right: -1px;
+    height: 100vh;
+  }
 }
 
 /* statuspanel (that thing at the bottom of the screen that shows the address of the link you're hovering over) */
@@ -161,18 +164,19 @@ Area where website is displayed
 }
 
 /* rounded things */
-richlistitem,
-panel tree,
-menulist,
-button,
-select,
-input:not([type="checkbox"]),
-.urlbar-background,
-#preview-image,
-.ctrlTab-canvas,
-.ctrlTab-canvas *
-
-{border-radius: var(--rounding) !important}
+:root:not([windowtype="Toolkit:PictureInPicture"]) {
+  richlistitem,
+  panel tree,
+  menulist,
+  button,
+  select,
+  input:not([type="checkbox"]),
+  .urlbar-background,
+  #preview-image,
+  .ctrlTab-canvas,
+  .ctrlTab-canvas *
+  {border-radius: var(--rounding) !important}
+}
 
 .ctrlTab-preview .ctrlTab-preview-inner,
 #ctrlTab-showAll,
@@ -586,15 +590,9 @@ File Edit View History Bookmarks Tools Help
 #tabbrowser-tabbox{z-index: 1 !important;}
 
 /* border fix */
-* {
+:root:not([windowtype="Toolkit:PictureInPicture"]) * {
   border: 0px solid transparent; 
   outline: 0px solid transparent;
-}
-
-/* Fix Naezr 198, credits to github.com/hazyfossa */
-:root:not([windowtype="Toolkit:PictureInPicture"]) {
-  #navigator-toolbox {z-index: 2 !important;}
-  #browser {z-index: auto !important;}
 }
  
 
