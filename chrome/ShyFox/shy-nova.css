@@ -57,15 +57,30 @@ on the top/left and 1px on the right/bottom.
 /*
 --- SPLIT VIEW (FIREFOX 161) ------------------------------------------------------------------------------------------------------------------------
 
-Restore a subtle themed border on Split View panes (accent on the active pane,
---outline on the inactive pane) and theme the inactive pane's split-view-footer
-without affecting single-tab browsing.
+While a Split View is actively displayed, drop the outer single-tab border on
+#tabbrowser-tabbox / #tabbrowser-tabpanels::after (so there are never double
+borders) and let each pane own its own rounded border flush with the content
+area. Uses .split-view-panel-active so switching to a regular tab immediately
+restores the normal border even while a Split View stays open in another tab.
 
 */
 
+#tabbrowser-tabbox:has(#tabbrowser-tabpanels > .split-view-panel.split-view-panel-active) {
+  border: none !important;
+}
+
+#tabbrowser-tabpanels:has(> .split-view-panel.split-view-panel-active)::after {
+  display: none !important;
+}
+
+#tabbrowser-tabpanels[splitview] .split-view-panel.split-view-panel-active {
+  margin: 0 !important;
+  border-radius: var(--big-rounding) !important;
+}
+
 #tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer {
   border: var(--outline) !important;
-  border-radius: var(--rounding) !important;
+  border-radius: var(--big-rounding) !important;
   overflow: clip !important;
 }
 
@@ -80,7 +95,7 @@ split-view-footer {
   border-block-start: var(--outline) !important;
   border-inline-start: var(--outline) !important;
   border-start-start-radius: var(--rounding) !important;
-  border-end-end-radius: var(--rounding) !important;
+  border-end-end-radius: var(--big-rounding) !important;
 }
 
 /*
