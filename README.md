@@ -35,7 +35,6 @@ Patches (not in upstream Naezr ShyFox 3.8.1):
 - Fixes [Naezr/198](https://github.com/Naezr/ShyFox/issues/198) Picture-in-Picture controls & drag-bar bleed (scoped `#browser`, `#browser::before`/`::after` drag strips, rounded controls, and `*` border reset with `:root:not([windowtype="Toolkit:PictureInPicture"])`)
 - Fixes [Naezr/202](https://github.com/Naezr/ShyFox/issues/202) Firefox letterboxing (`privacy.resistFingerprinting.letterboxing`) preserved via `#tabbrowser-tabpanels:not(.letterboxing)`
 - Fixes [Naezr/209](https://github.com/Naezr/ShyFox/issues/209) New Tab vertical scrollbar / overflow (`margin-block: auto; height: auto` on `main`)
-- Fixes [Naezr/220](https://github.com/Naezr/ShyFox/issues/220) hidden panel hover trigger bleeding `9px` into floating windows (`--panel-hide-ldg: 0px` outside fullscreen)
 - Added [hazyfossa/commit7c4769e](https://github.com/hazyfossa/ShyFox/commit/7c4769e6f1deb57d1d347f7836b08a0eca5b15ca) (fix context menu hover)
 
 **Upstream `Naezr/ShyFox` issues fixed in this fork**
@@ -52,7 +51,6 @@ Patches (not in upstream Naezr ShyFox 3.8.1):
 | [#209](https://github.com/Naezr/ShyFox/issues/209), [#238](https://github.com/Naezr/ShyFox/issues/238) | New Tab shortcuts overflow / vertical scrollbar | Flexible `main` vertical centering (`margin-block: auto; height: auto`) |
 | [#210](https://github.com/Naezr/ShyFox/issues/210) | Bookmarks toolbar stuck behind pages / sidebar | Fixed `#PersonalToolbar` z-index and indicator stacking |
 | [#213](https://github.com/Naezr/ShyFox/issues/213), [#226](https://github.com/Naezr/ShyFox/issues/226), [#233](https://github.com/Naezr/ShyFox/issues/233) | URL bar fails to focus on first `Ctrl+L` / `Alt+D`, dead-key/tilde, or New Tab handoff | Replaced `#urlbar { visibility: collapse }` with `opacity: 0; pointer-events: none` |
-| [#220](https://github.com/Naezr/ShyFox/issues/220) | Hidden sidebar/panel hover hitbox bleeds into floating window pages | Set `--panel-hide-ldg: 0px` outside fullscreen |
 | [#237](https://github.com/Naezr/ShyFox/issues/237) ([PR #240](https://github.com/Naezr/ShyFox/pull/240)) | URL bar shadow / seam line glitch | Matched floating search shadow and cleared `.urlbarView-background` seam |
 | [#242](https://github.com/Naezr/ShyFox/issues/242) ([PR #243](https://github.com/Naezr/ShyFox/pull/243)) | Firefox 137+ sidebar/toolbar visibility & revamp breakage | Forced z-index layering and disabled native sidebar revamp / vertical tabs overlap |
 | [#244](https://github.com/Naezr/ShyFox/issues/244) | Extension icons not adapting to monochrome theme | Updated `.menu-iconic-icon, .menu-icon` rules for Firefox 161 and added monochrome SVGs |

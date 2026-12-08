@@ -46,7 +46,10 @@ Values of these variables can be changed safely and most likely nothing will bre
   /* size of the panel hitbox outside the window border */
   --panel-hide-ldg: 1px;            /* f11 fullscreen   */
   &:not([inFullscreen]){
-    --panel-hide-ldg: 0px;          /* maximized & floating windows (window border already provides the hover strip — fixes Naezr/220) */
+    --panel-hide-ldg: 0px;          /* maximized window */ 
+    &[sizemode="normal"]:not([titlepreface*="‍"]){
+      --panel-hide-ldg: 9px;        /* floating window  */
+    }
   }
   
   /* colors */
