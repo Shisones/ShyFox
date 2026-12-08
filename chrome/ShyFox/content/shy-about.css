@@ -129,7 +129,7 @@ Styles for settings, Firefox View, etc.
   @media (max-width: 700px) {
     .sidebar{
       width: 45px !important;
-      img{margin: none !important;}
+      img{margin: 0 !important;}
       
       .sidebar-item:has(.qa-sidebar-no-devices),
       .sidebar__adb-status,
@@ -138,7 +138,7 @@ Styles for settings, Firefox View, etc.
       .ellipsis-text {display: none}
     }
     
-    sidebar__footer__support-help, .sidebar-item__link{width: 23px !important;}
+    .sidebar__footer__support-help, .sidebar-item__link{width: 23px !important;}
     .sidebar-item:has(.sidebar__footer__support-help) {width: 14px !important;}
     .sidebar-fixed-item__icon{margin-right: 0px !important;}
     .app{display: flex !important;}

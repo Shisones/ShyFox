@@ -276,7 +276,7 @@ Tab bar has been transformed into vertical toolbar on the right side of the wind
       width: calc(var(--toolbar-button-wdt) + 4px) !important;
       padding-right: 0px !important;
       
-      background-color: var(--tb-col) !important;
+      background: var(--tb-solid) !important;
       
       border: var(--outline) !important;
       outline: var(--shadow) !important;
@@ -291,12 +291,12 @@ Tab bar has been transformed into vertical toolbar on the right side of the wind
   }
   
   /* downloads progress indicator bar */
-  &:has(#downloads-button[progress="true"]){
+  &:has(#downloads-button[progress]){
     #TabsToolbar::after{
       background: linear-gradient(
         to top,
-        var(--shy-color) 0 var(--shy-download-pcent),
-        var(--bt-col) var(--shy-download-pcent) 100%
+        var(--shy-color) 0 var(--shy-download-pcent, 0%),
+        var(--bt-col) var(--shy-download-pcent, 0%) 100%
       ) !important;
     }
   }

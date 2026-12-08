@@ -362,7 +362,7 @@ Styles for sidebar
 
     /* the bookmarks toolbar is a theme panel, not a Sidebery panel */
     #PersonalToolbar {
-      background: linear-gradient(var(--tb-col), var(--tb-col)), var(--bg-col) !important;
+      background: var(--tb-solid) !important;
       /* opaque instantly on the way in; the hidden state owns the fade out */
       transition:
         background-color 0s,

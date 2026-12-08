@@ -251,11 +251,14 @@ Monochrome icons for some extensions
 /* main menu */
 #appMenu-fxa-separator{border-image: none !important;}
 #appMenu-proton-update-banner::before {content: url("../icons/whatsnew.svg");}
+#appMenu-create-profile-button, #appMenu-profiles-button {list-style-image: url("chrome://browser/skin/fxa/avatar-empty.svg");}
 #appMenu-new-tab-button2 {list-style-image: url("../icons/new-tab.svg");}
-#appMenu-new-window-button2 {list-style-image: url("../icons/window.svg");}
+#appMenu-new-window-button2, #appMenu-new-classic-window-button {list-style-image: url("../icons/window.svg");}
+#appMenu-new-ai-window-button {list-style-image: url("chrome://browser/skin/smart-window-simplified.svg");}
 #appMenu-new-private-window-button2 {list-style-image: url("chrome://browser/skin/privateBrowsing.svg");}
 #appMenu-bookmarks-button {list-style-image: url("chrome://browser/skin/bookmark.svg");}
 #appMenu-tab-groups-button {list-style-image: url("chrome://browser/skin/tabbrowser/tab-groups.svg");}
+#appMenu-chats-history-button {list-style-image: url("chrome://browser/content/firefoxview/view-chats.svg");}
 #appMenu-history-button {list-style-image: url("chrome://browser/skin/history.svg");}
 #appMenu-downloads-button {list-style-image: url("chrome://browser/skin/downloads/downloads.svg");}
 #appMenu-passwords-button {list-style-image: url("chrome://browser/skin/login.svg");}
@@ -397,6 +400,8 @@ Monochrome icons for some extensions
     #context-openlinkincontainertab, #context-openlinkinusercontext-menu {background-image: url("../icons/container-openin-16.svg") !important;}
     #context-openlink {background-image: url("../icons/window.svg") !important;}
     #context-openlinkprivate {background-image: url("chrome://browser/skin/privateBrowsing.svg") !important;}
+    #context-openlinksmartwindow {background-image: url("chrome://browser/skin/smart-window-simplified.svg") !important;}
+    #context-previewlink {background-image: url("../icons/eye-show.svg") !important;}
     
     #spell-no-suggestions {background-image: url("../icons/text-proofing-tools.svg") !important;}
     #spell-add-to-dictionary, #spell-add-dictionaries, #spell-add-dictionaries-main {background-image: url("../icons/book-add.svg") !important;}

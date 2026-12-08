@@ -64,10 +64,7 @@ Navigation bar on top of the window
 }
 
 /* centered navbar text */
-#urlbar:not(:is(
-  [breakout][breakout-extend],
-  :focus-within
-) ) {
+#urlbar:not(:is([focused], [open], :focus-within)) {
   .urlbar-input {text-align: center !important}
 }
 
@@ -252,14 +249,14 @@ Navigation bar on top of the window
     #nav-bar-customization-target *:not(:is(#unified-extensions-button, #firefox-view-button))[open],
     #nav-bar-customization-target #searchbar:focus-within,
     #urlbar:focus-within,
-    #urlbar[breakout][breakout-extend],
+    #urlbar:is([focused], [open]),
     #nav-bar-overflow-button[open],
     #nav-bar-overflow-button:hover
   ) {
     #nav-bar{
       top: calc(var(--top-margin) + var(--margin));
       
-      background-color: var(--tb-col) !important;
+      background: var(--tb-solid) !important;
       
       /* corners, shadow */
       border: var(--outline) !important;

@@ -153,7 +153,7 @@ Area where website is displayed
   border-radius: var(--big-rounding) !important;
   margin: 0 !important;
   
-  background-color: var(--tb-col) !important;
+  background: var(--tb-solid) !important;
   color: var(--bt-col) !important;
   
   border: var(--outline) !important;
@@ -181,7 +181,7 @@ richlistbox
 
 /* disable pointer events in clean mode */ 
 #main-window[titlepreface*="‍"]{
-  #nav-bar:not(:has(#urlbar[breakout-extend])),
+  #nav-bar:not(:has(#urlbar:is([focused], [open]))),
   #sidebar,
   #TabsToolbar,
   #PersonalToolbar
@@ -205,7 +205,7 @@ Styles for dialogs e.g. "confirm deleting extension"
 .dialogBox {
   border-radius: var(--big-rounding) !important;
   border: var(--outline) !important;
-  background-color: var(--tb-col) !important;
+  background: var(--tb-solid) !important;
 }
 
 .dialogTemplate{
@@ -322,7 +322,7 @@ Apply theme colors to context menus and menubar
 
 */
 
-/* https://github.com/hazyfossa/ShyFox/commit/7c4769e6f1deb57d1d347f7836b08a0eca5b15ca
+/* https://github.com/hazyfossa/ShyFox/commit/7c4769e6f1deb57d1d347f7836b08a0eca5b15ca */
 /* toolbar and context menu */
 #contentAreaContextMenu[showservicesmenu="true"],
 #contentAreaContextMenu[showservicesmenu="true"] menupopup,
@@ -460,7 +460,7 @@ Sometimes Firefox shows notifications at the top of the window suggesting, for e
   
   notification-message{
     border-radius: var(--big-rounding) !important;
-    background-color: var(--tb-col) !important;
+    background: var(--tb-solid) !important;
     color: var(--bt-col) !important;
     
     &::before {display: none !important;}
@@ -502,7 +502,7 @@ File Edit View History Bookmarks Tools Help
     left: calc(var(--left-margin) + var(--margin) / 2);
     
     border-radius: var(--rounding);
-    background-color: var(--tb-col) !important;
+    background: var(--tb-solid) !important;
     & > * {opacity: var(--dyn-opct);}
     
     /* outline only when visible */
@@ -605,7 +605,7 @@ File Edit View History Bookmarks Tools Help
 .footer-button {
   &:not([disabled]) {
     &[default], &.primary {
-      background-color: var(--shy-accent-color) !important;;
+      background-color: var(--shy-accent-color) !important;
       &:hover {
         background-color: color-mix(in srgb, var(--bt-col, black) 10%,var(--shy-accent-color)) !important;
       }

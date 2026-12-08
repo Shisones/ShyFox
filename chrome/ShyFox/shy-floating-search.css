@@ -45,8 +45,7 @@ results popover is positioned against the viewport instead of the navbar.
       width: auto !important;
       height: auto !important;
 
-      background-color: var(--tb-col) !important;
-      background-image: none !important;
+      background: var(--tb-solid) !important;
       border: var(--outline) !important;
       outline: var(--shadow) !important;
       box-shadow: none !important;
@@ -105,8 +104,7 @@ results popover is positioned against the viewport instead of the navbar.
   #urlbar[open] .urlbarView,
   #urlbar[open] .urlbarView-body-outer,
   #urlbar[open] .urlbarView-body-inner {
-    background-color: var(--tb-col) !important;
-    background-image: none !important;
+    background: var(--tb-solid) !important;
     backdrop-filter: none !important;
   }
 
@@ -144,7 +142,7 @@ results popover is positioned against the viewport instead of the navbar.
     /* The bar box itself is painted, not only .urlbar-background, so no
        transparent band can appear inside the bar regardless of the child
        element's height/anchoring. */
-    background-color: var(--tb-col) !important;
+    background: var(--tb-solid) !important;
     border-radius: var(--bigger-rounding) var(--bigger-rounding) 0 0 !important;
     /* the bar's share of the outer shadow; the results panel draws the rest */
     box-shadow:

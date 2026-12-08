@@ -7,7 +7,8 @@ Ctrl + F
 
 findbar{
   --findbar-pad: 8px;
-  --fndbr-btn-wdt: 30px;
+  --fndbr-btn-wdt: 28px;
+  --fndbr-btn-gap: 4px;
 
   /* 80vw normally, but never wider than the page area between the panels. */
   --fndbr-real-wdt: min(
@@ -43,10 +44,12 @@ findbar{
     position: absolute;
     top: var(--findbar-pad);
     left: var(--findbar-pad);
+    height: var(--fndbr-btn-wdt);
     width: calc(
-      var(--fndbr-real-wdt) 
-      - var(--findbar-pad) * 2.5
+      100%
+      - var(--findbar-pad) * 2
       - var(--fndbr-btn-wdt) * 3
+      - var(--fndbr-btn-gap) * 3
     ) !important;
   }
   
@@ -57,15 +60,20 @@ findbar{
   {
     position: absolute;
     top: var(--findbar-pad);
-    margin-inline-start: 0px !important;
-    margin-inline-end: 0px !important;
+    width: var(--fndbr-btn-wdt) !important;
+    height: var(--fndbr-btn-wdt) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
   .findbar-closebutton {right: var(--findbar-pad);}
-  .findbar-find-next {right: calc(var(--fndbr-btn-wdt) + var(--findbar-pad) / 2 )}
-  .findbar-find-previous {right: calc(var(--fndbr-btn-wdt) * 2 + var(--findbar-pad) / 2 )}
+  .findbar-find-next {right: calc(var(--findbar-pad) + var(--fndbr-btn-wdt) + var(--fndbr-btn-gap));}
+  .findbar-find-previous {right: calc(var(--findbar-pad) + (var(--fndbr-btn-wdt) + var(--fndbr-btn-gap)) * 2);}
   
   /* some design */
-  background: var(--tb-col) !important;
+  background: var(--tb-solid) !important;
   transition: var(--transition) !important;
   & > * {opacity: var(--dyn-opct);}
   

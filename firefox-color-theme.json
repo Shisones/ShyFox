@@ -1,0 +1,18 @@
+{
+  "title": "ShyFox Nord",
+  "colors": {
+    "toolbar": { "r": 46, "g": 52, "b": 64 },
+    "toolbar_text": { "r": 229, "g": 233, "b": 240 },
+    "frame": { "r": 46, "g": 52, "b": 64 },
+    "tab_background_text": { "r": 185, "g": 193, "b": 208 },
+    "toolbar_field": { "r": 37, "g": 42, "b": 51 },
+    "toolbar_field_text": { "r": 200, "g": 208, "b": 224 },
+    "tab_line": { "r": 66, "g": 73, "b": 90 },
+    "popup": { "r": 66, "g": 73, "b": 90 },
+    "popup_text": { "r": 229, "g": 233, "b": 240 }
+  },
+  "images": {
+    "additional_backgrounds": ["./bg-000.svg"],
+    "custom_backgrounds": []
+  }
+}

@@ -82,6 +82,7 @@ Reserved values and all sorts of dynamic variables. You should not touch them.
   /* pick browser colors */                                           /* used for:          */ 
   --bg-col: var(--lwt-accent-color, var(--toolbox-background-color, var(--ActiveCaption, tomato)));    /* darker background  */       /* tomato is the fallback color */
   --tb-col: var(--toolbar-background-color, var(--toolbar-bgcolor, tomato));                           /* lighter background */       /* meaning something went wrong */
+  --tb-solid: linear-gradient(var(--tb-col), var(--tb-col)), var(--bg-col);                            /* opaque single-layer toolbar surface */
   --bt-col: var(--toolbarbutton-icon-fill);                           /* text or icons      */
   --pp-col: var(--panel-background-color, var(--arrowpanel-background, var(--tb-col)));                             /* popup color        */
   
