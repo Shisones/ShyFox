@@ -67,6 +67,8 @@ findbar{
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+
+    & > .toolbarbutton-text {display: none !important;}
   }
   .findbar-closebutton {right: var(--findbar-pad);}
   .findbar-find-next {right: calc(var(--findbar-pad) + var(--fndbr-btn-wdt) + var(--fndbr-btn-gap));}
