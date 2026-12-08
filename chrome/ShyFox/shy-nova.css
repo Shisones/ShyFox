@@ -55,6 +55,35 @@ on the top/left and 1px on the right/bottom.
 }
 
 /*
+--- SPLIT VIEW (FIREFOX 161) ------------------------------------------------------------------------------------------------------------------------
+
+Restore a subtle themed border on Split View panes (accent on the active pane,
+--outline on the inactive pane) and theme the inactive pane's split-view-footer
+without affecting single-tab browsing.
+
+*/
+
+#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer {
+  border: var(--outline) !important;
+  border-radius: var(--rounding) !important;
+  overflow: clip !important;
+}
+
+#tabbrowser-tabpanels[splitview] .split-view-panel.deck-selected > .browserContainer {
+  border: 1px solid var(--shy-color) !important;
+}
+
+split-view-footer {
+  background: var(--tb-solid) !important;
+  color: var(--bt-col) !important;
+  fill: var(--bt-col) !important;
+  border-block-start: var(--outline) !important;
+  border-inline-start: var(--outline) !important;
+  border-start-start-radius: var(--rounding) !important;
+  border-end-end-radius: var(--rounding) !important;
+}
+
+/*
 
 --- URL BAR (NOVA CUSTOM ELEMENT) --------------------------------------------------------------------------------------------------------------------
 
@@ -68,6 +97,7 @@ tweaks (Nova otherwise draws a full pill with a 24px radius).
 #urlbar {
   --urlbar-border-radius: var(--rounding) !important;
   --urlbarview-border-radius: var(--big-rounding) !important;
+  --urlbarview-row-border-radius: var(--rounding) !important;
   --urlbar-background-color: var(--toolbar-field-background-color) !important;
   --urlbar-background-color-focus: var(--toolbar-field-background-color) !important;
 }
@@ -81,4 +111,48 @@ tweaks (Nova otherwise draws a full pill with a 24px radius).
    rounded too. */
 #urlbar-container .urlbar-background {
   outline: none !important;
+}
+
+/* Non-floating search fallback (shyfox.disable.floating.search = true):
+   Nova's 8px open overhang pushes .urlbar-background to y=-4px (clipping off
+   the top of the window inside ShyFox's 40px navbar). Zero the overhang and
+   keep the dropdown opaque and themed cleanly inside the window bounds. */
+@media -moz-pref("shyfox.disable.floating.search") {
+  #urlbar {
+    --urlbar-background-overhang-open: 0px !important;
+    --urlbar-input-growth-open-block: 0px !important;
+    --urlbar-input-growth-open-inline: 0px !important;
+  }
+
+  #urlbar[open] .urlbar-background {
+    background: var(--tb-solid) !important;
+    border: var(--outline) !important;
+    box-shadow: none !important;
+    border-radius: var(--big-rounding) var(--big-rounding) 0 0 !important;
+  }
+
+  #urlbar[open] .urlbarView,
+  #urlbar[open] .urlbarView-body-outer,
+  #urlbar[open] .urlbarView-body-inner {
+    background: var(--tb-solid) !important;
+    backdrop-filter: none !important;
+  }
+
+  #urlbar[open] .urlbarView-background {
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #urlbar[open] .urlbarView {
+    margin: 0 !important;
+    width: anchor-size(width) !important;
+    border: var(--outline) !important;
+    border-top: none !important;
+    border-radius: 0 0 var(--big-rounding) var(--big-rounding) !important;
+    overflow: clip !important;
+    box-shadow:
+      2px 0 0 var(--shadow-col),
+      -2px 0 0 var(--shadow-col),
+      0 2px 0 var(--shadow-col) !important;
+  }
 }

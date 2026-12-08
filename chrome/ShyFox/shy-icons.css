@@ -350,6 +350,7 @@ Monochrome icons for some extensions
   #contentAreaContextMenu,
   #unified-extensions-context-menu,
   #downloadsContextMenu,
+  #split-view-menu,
   #placesContext,
   #sidebarMenu-popup,
   #BMB_bookmarksPopup,
@@ -560,4 +561,11 @@ Monochrome icons for some extensions
   
   /* bookmarks bar folder menu */
   #PlacesToolbar .openintabs-menuitem {background-image: url("../icons/bookmark-multiple.svg") !important;}
+
+  /* split view menu */
+  #split-view-menu{
+    menuitem[command="splitViewCmd_separateTabs"] {background-image: url("../icons/tab-multiple.svg") !important;}
+    menuitem[command="splitViewCmd_reverseTabs"] {background-image: url("../icons/arrow-swap.svg") !important;}
+    menuitem[command="splitViewCmd_closeTabs"] {background-image: url("chrome://global/skin/icons/close.svg") !important;}
+  }
 }

@@ -41,6 +41,8 @@ Patches (not in upstream Naezr ShyFox 3.8.1):
 **Firefox 156–161 / Nova compatibility**
 - Full Firefox 160 / Nova support (`shy-nova.css`, see [`FIREFOX-160-NOTES.md`](FIREFOX-160-NOTES.md)): replaced removed `chromehidden=""` and boolean `="true"` XUL selectors, updated renamed Nova theme variables, adapted floating search to `<moz-urlbar>` custom element classes, replaced `#appcontent`, force-disabled native vertical tabs / sidebar revamp, and fixed `[sidebar-positionend]` detection
 - Removed doubled 1px Nova `.browserContainer` border and drew the rounded content border above the page (clipped to the content area), fixing the 1px corner discoloration while keeping the private-window border color
+- Firefox 161 Split View polish: themed active/inactive split pane borders (`--shy-color` on active, `--outline` on inactive), themed `split-view-footer`, and styled `#split-view-menu` with icons (Separate Tabs, Reverse Tabs, Close Both Tabs)
+- Non-floating search fallback (`shyfox.disable.floating.search = true`, fixes [Naezr/190](https://github.com/Naezr/ShyFox/issues/190)): removed Nova's `8px` top overhang clipping and aligned `.urlbarView` flush with `.urlbar-background`
 - Restored native overlay scrollbars and Windows Segoe Fluent window-control glyphs (`userChrome.css` / `userContent.css`)
 - Fixed remaining stale pre-Nova selectors and typos: replaced `[breakout][breakout-extend]` with `:is([focused], [open])` (fixes clean-mode floating URL bar pointer-events), switched `#downloads-button[progress="true"]` to `[progress]` with `0%` fallback, fixed invalid `margin: none` and missing `.` selector in `shy-about.css`, closed stray comment / double semicolon in `shy-global.css`, and removed dead upstream extension UUID in `shy-global-content.css`
 
