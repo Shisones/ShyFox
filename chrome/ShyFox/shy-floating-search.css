@@ -39,6 +39,10 @@ results popover is positioned against the viewport instead of the navbar.
 
     --urlbar-height: 50px !important;
     --urlbarview-border-radius: var(--bigger-rounding) !important;
+    /* Row uses background-clip: content-box over a 4px gutter, so adding 4px
+       keeps the painted selection pill concentrically rounded (~9px) inside
+       the 15px outer container. */
+    --urlbarview-row-border-radius: calc(var(--bigger-rounding) - 2px) !important;
 
     .urlbar-background {
       position: absolute !important;
@@ -117,6 +121,9 @@ results popover is positioned against the viewport instead of the navbar.
        and the manual nudge, so the panel follows the bar exactly */
     margin: -11px 0 0 0 !important;
     width: 64vw !important;
+    box-sizing: border-box !important;
+    padding-inline: 4px !important;
+    padding-block-end: 4px !important;
     translate: none !important;
     /* The results are a popover, so they live in the top layer and do not
        inherit the navbar's opacity group. Use the value the navbar itself is

@@ -615,7 +615,12 @@ File Edit View History Bookmarks Tools Help
   }
 }
 
-::selection {background: var(--shy-accent-color) !important;}
+::selection,
+.urlbar-input::selection,
+.searchbar-textbox::selection {
+  background: var(--shy-accent-color) !important;
+  color: #ffffff !important;
+}
 
 #tracking-protection-icon-box[active]{
   fill: var(--shy-color) !important;
@@ -628,7 +633,10 @@ File Edit View History Bookmarks Tools Help
   }
 }
 
-.urlbarView-row[selected] {background-color: var(--shy-accent-color) !important;}
+.urlbarView-row[selected] {
+  background-color: var(--shy-accent-color) !important;
+  color: #ffffff !important;
+}
 
 .urlbarView-favicon {
   .urlbarView-row[type="tabtosearch"]:not([selected]) > .urlbarView-row-inner > .urlbarView-no-wrap > & {
