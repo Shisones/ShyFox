@@ -46,7 +46,24 @@ Styles for new tab
   {border-radius: var(--big-rounding) !important;}
   
   /* pinned links */
-  .top-site-button {overflow: clip;}
+  .top-site-button {
+    overflow: clip;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center !important;
+    align-items: center !important;
+  }
+
+  /* Nova narrows .top-site-outer to --col-width (75px), which squishes cards
+     and clips titles once ShyFox's card styling is applied. */
+  .nova-enabled .top-site-outer {
+    width: 114px !important;
+  }
+
+  .nova-enabled .top-sites-list {
+    column-gap: var(--space-small) !important;
+  }
   
   .tile, .top-site-icon{
     background-color: transparent !important;
@@ -60,10 +77,17 @@ Styles for new tab
   }
     
   .title {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding-block: 4px 6px !important;
     background-color: color-mix(in srgb, var(--tr-col) 90%, var(--newtab-text-primary-color));
-    & > span {
-      padding-left: 8px;
-      padding-right: 8px;
+    & > span,
+    & > .title-label {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      padding-left: 6px !important;
+      padding-right: 6px !important;
     }
   }
   
@@ -71,9 +95,15 @@ Styles for new tab
     background: var(--tr-hov-col) !important;
   }
   
-  .top-site-outer, .top-site-inner {
+  .top-site-outer {
+    padding: 4px !important;
+    box-sizing: border-box !important;
+  }
+
+  .top-site-inner {
+    padding: 0 !important;
+    width: 100% !important;
     & > a {padding: 0 !important;}
-    padding: 5px;
   }
   
   .top-site-outer:not(:hover) .icon-pin-small{display: none !important;}
