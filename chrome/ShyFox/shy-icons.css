@@ -114,6 +114,13 @@ Monochrome icons for some extensions
     list-style-image: url("../icons/plasma-integration.svg");
   }
 
+  /* Wappalyzer => custom svg icon */
+  :is(.webextension-browser-action,
+  .eom-addon-button)[data-extensionid="wappalyzer@crunchlabz.com"]
+  .toolbarbutton-icon {
+    list-style-image: url("../icons/wappalyzer.svg") !important;
+  }
+
   /* gray background for all badges */
   .toolbarbutton-badge {
     background-color: rgba(102, 102, 102, 1) !important;
@@ -149,6 +156,12 @@ Monochrome icons for some extensions
     :is(menu, menuitem):not(menu *)[id^="plasma-browser-integration_kde_org-menuitem-"]{
       .menu-iconic-icon, .menu-icon {opacity: 0 !important;}
       background-image: url("../icons/plasma-integration.svg") !important;
+    }
+
+    /* wappalyzer */
+    :is(menu, menuitem):not(menu *)[id^="wappalyzer_crunchlabz_com-menuitem-"]{
+      .menu-iconic-icon, .menu-icon {opacity: 0 !important;}
+      background-image: url("../icons/wappalyzer.svg") !important;
     }
 
     /* simple translate */
