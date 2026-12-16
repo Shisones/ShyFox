@@ -32,8 +32,9 @@ tab strip (Nova) otherwise steals #tabbrowser-tabs and shifts the content area.
 }
 
 /* When the tab strip is "hidden", Firefox shows its own window controls in the
-   nav bar. ShyFox moves the controls to the menubar instead. */
-#navigator-toolbox[tabs-hidden] > #nav-bar > .titlebar-buttonbox-container {
+   nav bar. ShyFox keeps them in the menubar while the navbar is shown, and
+   uses the nav bar's copy when the navbar is hidden. */
+#main-window:not([titlepreface*="‌"]) #navigator-toolbox[tabs-hidden] > #nav-bar > .titlebar-buttonbox-container {
   display: none !important;
 }
 

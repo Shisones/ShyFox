@@ -94,8 +94,8 @@ Styles for Min Max Close buttons
     height: var(--toolbar-item-hgt);
   }
   
-  /* style when not enough space - merged into window border */
-  #main-window[titlepreface*="​"][titlepreface*="‌"] {
+  /* style when not enough space - merged into window border (menubar copy only) */
+  #main-window[titlepreface*="​"][titlepreface*="‌"] #toolbar-menubar {
     .titlebar-button {padding: calc(var(--margin) / 2) 15px !important;}
     .titlebar-buttonbox-container{
       height: var(--margin) !important;
@@ -105,16 +105,13 @@ Styles for Min Max Close buttons
     }
   }
   
-  /* style when right toolbar is visible but navbar hidden - vertical orientation */
-  #main-window:not([titlepreface*="​"])[titlepreface*="‌"]:not([customizing]){
+  /* style when right toolbar is visible but navbar hidden - vertical orientation (menubar copy only) */
+  #main-window:not([titlepreface*="​"])[titlepreface*="‌"]:not([customizing]) #toolbar-menubar {
     .titlebar-buttonbox-container{height: 85px}
     .titlebar-buttonbox{
       display: flex;
       flex-direction: column-reverse;
     }
-    
-    --buttonbox-left-wdt: 0px  !important;
-    --buttonbox-right-hgt: 85px;
   }
 }
 
@@ -181,8 +178,8 @@ Styles for Min Max Close buttons
     
     .titlebar-buttonbox-container{padding-right: 4px}
     
-    /* style when not enough space - merged into window border */
-    #main-window:is([titlepreface*="​"][titlepreface*="‌"], [titlepreface*="‍"]):not([customizing]){
+    /* style when not enough space - merged into window border (menubar copy only) */
+    #main-window:is([titlepreface*="​"][titlepreface*="‌"], [titlepreface*="‍"]):not([customizing]) #toolbar-menubar {
       .titlebar-buttonbox-container{
         opacity: calc(var(--hide-bar-opct) / 2 );
         &:hover{opacity: 1};
@@ -208,9 +205,8 @@ Styles for Min Max Close buttons
       }
     }
 
-    /* style when right toolbar is visible but navbar hidden - vertical orientation */
-    #main-window:not([titlepreface*="​"])[titlepreface*="‌"]:not([customizing]){
-      
+    /* style when right toolbar is visible but navbar hidden - vertical orientation (menubar copy only) */
+    #main-window:not([titlepreface*="​"])[titlepreface*="‌"]:not([customizing]) #toolbar-menubar {
       .titlebar-buttonbox{
         display: flex;
         flex-direction: column-reverse;
@@ -221,13 +217,6 @@ Styles for Min Max Close buttons
           margin-bottom: 3px !important;
         }
       }
-      
-      --buttonbox-right-wdt: 0px !important;
-      --buttonbox-right-hgt: calc(
-        35px
-        + var(--window-control-gtk-max-wdt)
-        + var(--window-control-gtk-min-wdt)
-      );
     }
   }
 }
@@ -267,8 +256,8 @@ Styles when GTK window controls on left or system is MacOS
     right: auto !important;
   }
   
-  /* style when not enough space - merged into window border */
-  #main-window:is([titlepreface*="᠎"][titlepreface*="‌"], [titlepreface*="‍"]):not([customizing]){
+  /* style when not enough space - merged into window border (menubar copy only) */
+  #main-window:is([titlepreface*="᠎"][titlepreface*="‌"], [titlepreface*="‍"]):not([customizing]) #toolbar-menubar {
     .titlebar-buttonbox-container{
       opacity: calc(var(--hide-bar-opct) / 2 );
       &:hover{opacity: 1};
@@ -290,6 +279,64 @@ Styles when GTK window controls on left or system is MacOS
       .titlebar-buttonbox-container{
         top: -6px;
         height: calc(var(--margin) + 6px);
+      }
+    }
+  }
+}
+
+/*
+
+--- HIDDEN NAVBAR CONTROLS --------------------------------------------------------------------------------------------------------------------------
+
+When the navbar is hidden (Style 3), move window controls out of the cramped
+top-right window border and reveal Firefox's native #nav-bar copy inline at
+the far right of the floating navbar.
+
+*/
+
+@media not -moz-pref("shyfox.remove.window.controls") {
+  #main-window[titlepreface*="‌"]:not([titlepreface*="‍"], [customizing], [sizemode="fullscreen"]) {
+    --buttonbox-right-wdt: 0px !important;
+    --buttonbox-right-hgt: 0px !important;
+    --buttonbox-left-wdt: 0px !important;
+    --buttonbox-left-hgt: 0px !important;
+
+    #toolbar-menubar .titlebar-buttonbox-container {
+      display: none !important;
+    }
+
+    #nav-bar > .titlebar-buttonbox-container {
+      display: flex !important;
+      position: static !important;
+      z-index: auto !important;
+      top: auto !important;
+      right: auto !important;
+      left: auto !important;
+      order: 1000 !important;
+      height: var(--toolbar-item-hgt) !important;
+      align-items: center !important;
+      flex-shrink: 0 !important;
+      padding-inline: 2px 6px !important;
+      overflow: visible !important;
+    }
+
+    #nav-bar > .titlebar-buttonbox-container .titlebar-buttonbox {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      top: 0 !important;
+    }
+
+    #nav-bar > .titlebar-buttonbox-container .titlebar-button {
+      margin-inline: 4px !important;
+      margin-block: 0 !important;
+    }
+
+    @media (-moz-platform: windows) {
+      #nav-bar > .titlebar-buttonbox-container .titlebar-button {
+        height: 30px !important;
+        padding: 0 10px !important;
+        border-radius: var(--rounding) !important;
       }
     }
   }
