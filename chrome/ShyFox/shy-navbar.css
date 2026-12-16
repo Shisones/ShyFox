@@ -146,6 +146,8 @@ Navigation bar on top of the window
   #nav-bar{
     overflow: visible !important;
     z-index: 4 !important;
+    box-sizing: border-box !important;
+    padding-inline: 2px !important;
     
     border-radius: var(--big-rounding);
     

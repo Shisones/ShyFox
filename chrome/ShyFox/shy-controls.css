@@ -316,7 +316,8 @@ the far right of the floating navbar.
       height: var(--toolbar-item-hgt) !important;
       align-items: center !important;
       flex-shrink: 0 !important;
-      padding-inline: 2px 6px !important;
+      padding: 0 !important;
+      margin: 0 !important;
       overflow: visible !important;
     }
 
@@ -325,19 +326,20 @@ the far right of the floating navbar.
       flex-direction: row !important;
       align-items: center !important;
       top: 0 !important;
+      gap: 0 !important;
     }
 
+    /* Match normal navigation buttons' 36x40 slot (padding: 0 2px, margin: 0)
+       without altering the native GTK / Windows icon size or styling. */
     #nav-bar > .titlebar-buttonbox-container .titlebar-button {
-      margin-inline: 4px !important;
-      margin-block: 0 !important;
-    }
-
-    @media (-moz-platform: windows) {
-      #nav-bar > .titlebar-buttonbox-container .titlebar-button {
-        height: 30px !important;
-        padding: 0 10px !important;
-        border-radius: var(--rounding) !important;
-      }
+      justify-content: center !important;
+      align-items: center !important;
+      width: 36px !important;
+      min-width: 36px !important;
+      height: var(--toolbar-item-hgt) !important;
+      padding: 0 2px !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
     }
   }
 }
