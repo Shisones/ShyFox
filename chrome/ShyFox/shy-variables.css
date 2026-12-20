@@ -16,7 +16,8 @@ Values of these variables can be changed safely and most likely nothing will bre
   /* cold-start first-paint background before dynamic themes (Firefox Color / Sidebery) load */
   --shy-first-paint-bg: #2e3440;
 
-  /* background opacity when shyfox.enable.transparency is enabled */
+  /* default background opacity when shyfox.enable.transparency is enabled;
+     override live via about:config int `shyfox.transparency` (0-100) */
   --shy-bg-opacity: 90%;
   
   /* window border thickness and size of many margins */
@@ -263,4 +264,110 @@ Reserved values and all sorts of dynamic variables. You should not touch them.
   &:has(#downloads-indicator-progress-inner[style="--download-progress-pcent: 98%;"]){--shy-download-pcent: 98%;}
   &:has(#downloads-indicator-progress-inner[style="--download-progress-pcent: 99%;"]){--shy-download-pcent: 99%;}
   &:has(#downloads-indicator-progress-inner[style="--download-progress-pcent: 100%;"]){--shy-download-pcent: 100%;}
+}
+
+/* background opacity level 0-100 via about:config int `shyfox.transparency`
+   (0 = fully transparent, 100 = fully opaque; defaults to 90% when unset) */
+:root {
+  @media -moz-pref("shyfox.transparency", 0)   { --shy-bg-opacity: 0%; }
+  @media -moz-pref("shyfox.transparency", 1)   { --shy-bg-opacity: 1%; }
+  @media -moz-pref("shyfox.transparency", 2)   { --shy-bg-opacity: 2%; }
+  @media -moz-pref("shyfox.transparency", 3)   { --shy-bg-opacity: 3%; }
+  @media -moz-pref("shyfox.transparency", 4)   { --shy-bg-opacity: 4%; }
+  @media -moz-pref("shyfox.transparency", 5)   { --shy-bg-opacity: 5%; }
+  @media -moz-pref("shyfox.transparency", 6)   { --shy-bg-opacity: 6%; }
+  @media -moz-pref("shyfox.transparency", 7)   { --shy-bg-opacity: 7%; }
+  @media -moz-pref("shyfox.transparency", 8)   { --shy-bg-opacity: 8%; }
+  @media -moz-pref("shyfox.transparency", 9)   { --shy-bg-opacity: 9%; }
+  @media -moz-pref("shyfox.transparency", 10)  { --shy-bg-opacity: 10%; }
+  @media -moz-pref("shyfox.transparency", 11)  { --shy-bg-opacity: 11%; }
+  @media -moz-pref("shyfox.transparency", 12)  { --shy-bg-opacity: 12%; }
+  @media -moz-pref("shyfox.transparency", 13)  { --shy-bg-opacity: 13%; }
+  @media -moz-pref("shyfox.transparency", 14)  { --shy-bg-opacity: 14%; }
+  @media -moz-pref("shyfox.transparency", 15)  { --shy-bg-opacity: 15%; }
+  @media -moz-pref("shyfox.transparency", 16)  { --shy-bg-opacity: 16%; }
+  @media -moz-pref("shyfox.transparency", 17)  { --shy-bg-opacity: 17%; }
+  @media -moz-pref("shyfox.transparency", 18)  { --shy-bg-opacity: 18%; }
+  @media -moz-pref("shyfox.transparency", 19)  { --shy-bg-opacity: 19%; }
+  @media -moz-pref("shyfox.transparency", 20)  { --shy-bg-opacity: 20%; }
+  @media -moz-pref("shyfox.transparency", 21)  { --shy-bg-opacity: 21%; }
+  @media -moz-pref("shyfox.transparency", 22)  { --shy-bg-opacity: 22%; }
+  @media -moz-pref("shyfox.transparency", 23)  { --shy-bg-opacity: 23%; }
+  @media -moz-pref("shyfox.transparency", 24)  { --shy-bg-opacity: 24%; }
+  @media -moz-pref("shyfox.transparency", 25)  { --shy-bg-opacity: 25%; }
+  @media -moz-pref("shyfox.transparency", 26)  { --shy-bg-opacity: 26%; }
+  @media -moz-pref("shyfox.transparency", 27)  { --shy-bg-opacity: 27%; }
+  @media -moz-pref("shyfox.transparency", 28)  { --shy-bg-opacity: 28%; }
+  @media -moz-pref("shyfox.transparency", 29)  { --shy-bg-opacity: 29%; }
+  @media -moz-pref("shyfox.transparency", 30)  { --shy-bg-opacity: 30%; }
+  @media -moz-pref("shyfox.transparency", 31)  { --shy-bg-opacity: 31%; }
+  @media -moz-pref("shyfox.transparency", 32)  { --shy-bg-opacity: 32%; }
+  @media -moz-pref("shyfox.transparency", 33)  { --shy-bg-opacity: 33%; }
+  @media -moz-pref("shyfox.transparency", 34)  { --shy-bg-opacity: 34%; }
+  @media -moz-pref("shyfox.transparency", 35)  { --shy-bg-opacity: 35%; }
+  @media -moz-pref("shyfox.transparency", 36)  { --shy-bg-opacity: 36%; }
+  @media -moz-pref("shyfox.transparency", 37)  { --shy-bg-opacity: 37%; }
+  @media -moz-pref("shyfox.transparency", 38)  { --shy-bg-opacity: 38%; }
+  @media -moz-pref("shyfox.transparency", 39)  { --shy-bg-opacity: 39%; }
+  @media -moz-pref("shyfox.transparency", 40)  { --shy-bg-opacity: 40%; }
+  @media -moz-pref("shyfox.transparency", 41)  { --shy-bg-opacity: 41%; }
+  @media -moz-pref("shyfox.transparency", 42)  { --shy-bg-opacity: 42%; }
+  @media -moz-pref("shyfox.transparency", 43)  { --shy-bg-opacity: 43%; }
+  @media -moz-pref("shyfox.transparency", 44)  { --shy-bg-opacity: 44%; }
+  @media -moz-pref("shyfox.transparency", 45)  { --shy-bg-opacity: 45%; }
+  @media -moz-pref("shyfox.transparency", 46)  { --shy-bg-opacity: 46%; }
+  @media -moz-pref("shyfox.transparency", 47)  { --shy-bg-opacity: 47%; }
+  @media -moz-pref("shyfox.transparency", 48)  { --shy-bg-opacity: 48%; }
+  @media -moz-pref("shyfox.transparency", 49)  { --shy-bg-opacity: 49%; }
+  @media -moz-pref("shyfox.transparency", 50)  { --shy-bg-opacity: 50%; }
+  @media -moz-pref("shyfox.transparency", 51)  { --shy-bg-opacity: 51%; }
+  @media -moz-pref("shyfox.transparency", 52)  { --shy-bg-opacity: 52%; }
+  @media -moz-pref("shyfox.transparency", 53)  { --shy-bg-opacity: 53%; }
+  @media -moz-pref("shyfox.transparency", 54)  { --shy-bg-opacity: 54%; }
+  @media -moz-pref("shyfox.transparency", 55)  { --shy-bg-opacity: 55%; }
+  @media -moz-pref("shyfox.transparency", 56)  { --shy-bg-opacity: 56%; }
+  @media -moz-pref("shyfox.transparency", 57)  { --shy-bg-opacity: 57%; }
+  @media -moz-pref("shyfox.transparency", 58)  { --shy-bg-opacity: 58%; }
+  @media -moz-pref("shyfox.transparency", 59)  { --shy-bg-opacity: 59%; }
+  @media -moz-pref("shyfox.transparency", 60)  { --shy-bg-opacity: 60%; }
+  @media -moz-pref("shyfox.transparency", 61)  { --shy-bg-opacity: 61%; }
+  @media -moz-pref("shyfox.transparency", 62)  { --shy-bg-opacity: 62%; }
+  @media -moz-pref("shyfox.transparency", 63)  { --shy-bg-opacity: 63%; }
+  @media -moz-pref("shyfox.transparency", 64)  { --shy-bg-opacity: 64%; }
+  @media -moz-pref("shyfox.transparency", 65)  { --shy-bg-opacity: 65%; }
+  @media -moz-pref("shyfox.transparency", 66)  { --shy-bg-opacity: 66%; }
+  @media -moz-pref("shyfox.transparency", 67)  { --shy-bg-opacity: 67%; }
+  @media -moz-pref("shyfox.transparency", 68)  { --shy-bg-opacity: 68%; }
+  @media -moz-pref("shyfox.transparency", 69)  { --shy-bg-opacity: 69%; }
+  @media -moz-pref("shyfox.transparency", 70)  { --shy-bg-opacity: 70%; }
+  @media -moz-pref("shyfox.transparency", 71)  { --shy-bg-opacity: 71%; }
+  @media -moz-pref("shyfox.transparency", 72)  { --shy-bg-opacity: 72%; }
+  @media -moz-pref("shyfox.transparency", 73)  { --shy-bg-opacity: 73%; }
+  @media -moz-pref("shyfox.transparency", 74)  { --shy-bg-opacity: 74%; }
+  @media -moz-pref("shyfox.transparency", 75)  { --shy-bg-opacity: 75%; }
+  @media -moz-pref("shyfox.transparency", 76)  { --shy-bg-opacity: 76%; }
+  @media -moz-pref("shyfox.transparency", 77)  { --shy-bg-opacity: 77%; }
+  @media -moz-pref("shyfox.transparency", 78)  { --shy-bg-opacity: 78%; }
+  @media -moz-pref("shyfox.transparency", 79)  { --shy-bg-opacity: 79%; }
+  @media -moz-pref("shyfox.transparency", 80)  { --shy-bg-opacity: 80%; }
+  @media -moz-pref("shyfox.transparency", 81)  { --shy-bg-opacity: 81%; }
+  @media -moz-pref("shyfox.transparency", 82)  { --shy-bg-opacity: 82%; }
+  @media -moz-pref("shyfox.transparency", 83)  { --shy-bg-opacity: 83%; }
+  @media -moz-pref("shyfox.transparency", 84)  { --shy-bg-opacity: 84%; }
+  @media -moz-pref("shyfox.transparency", 85)  { --shy-bg-opacity: 85%; }
+  @media -moz-pref("shyfox.transparency", 86)  { --shy-bg-opacity: 86%; }
+  @media -moz-pref("shyfox.transparency", 87)  { --shy-bg-opacity: 87%; }
+  @media -moz-pref("shyfox.transparency", 88)  { --shy-bg-opacity: 88%; }
+  @media -moz-pref("shyfox.transparency", 89)  { --shy-bg-opacity: 89%; }
+  @media -moz-pref("shyfox.transparency", 90)  { --shy-bg-opacity: 90%; }
+  @media -moz-pref("shyfox.transparency", 91)  { --shy-bg-opacity: 91%; }
+  @media -moz-pref("shyfox.transparency", 92)  { --shy-bg-opacity: 92%; }
+  @media -moz-pref("shyfox.transparency", 93)  { --shy-bg-opacity: 93%; }
+  @media -moz-pref("shyfox.transparency", 94)  { --shy-bg-opacity: 94%; }
+  @media -moz-pref("shyfox.transparency", 95)  { --shy-bg-opacity: 95%; }
+  @media -moz-pref("shyfox.transparency", 96)  { --shy-bg-opacity: 96%; }
+  @media -moz-pref("shyfox.transparency", 97)  { --shy-bg-opacity: 97%; }
+  @media -moz-pref("shyfox.transparency", 98)  { --shy-bg-opacity: 98%; }
+  @media -moz-pref("shyfox.transparency", 99)  { --shy-bg-opacity: 99%; }
+  @media -moz-pref("shyfox.transparency", 100) { --shy-bg-opacity: 100%; }
 }

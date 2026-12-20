@@ -21,11 +21,12 @@ user_pref("shyfox.enable.context.menu.icons", true);
 user_pref("shyfox.enable.ext.mono.context.icons", true);
 user_pref("shyfox.enable.ext.mono.toolbar.icons", true);
 user_pref("shyfox.larger.context.menu", true);
-user_pref("shyfox.enable.transparency", true);
 
-// Required by Firefox 161 so docked Sidebery and about:blank can render
-// transparently over the main window's 90% translucent background on Linux/KWin
-// (on Windows 11, also enable widget.windows.mica = true).
+// Toggle `shyfox.enable.transparency` (bool) and `shyfox.transparency` (int
+// 0-100, default 90) in about:config (intentionally not set here so your
+// about:config changes persist across restarts). The pref below allows docked
+// Sidebery and about:blank to render transparently when transparency is
+// enabled on Linux/KWin (on Windows 11, also enable widget.windows.mica = true).
 user_pref("browser.tabs.allow_transparent_browser", true);
 // user_pref("widget.windows.mica", true);
 

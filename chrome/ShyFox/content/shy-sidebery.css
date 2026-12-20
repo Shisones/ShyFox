@@ -23,32 +23,6 @@ Styles for Sidebery extension
     --toolbar-bg: var(--s-toolbar-bg, var(--shy-first-paint-bg, #2e3440)) !important;
   }
 
-  /* When both shyfox.enable.transparency and browser.tabs.allow_transparent_browser
-     are enabled, make ONLY Sidebery's canvas background transparent so the main
-     window's 90% <body> shows through when docked — and the opaque flyout
-     .sidebar-browser-stack shows through when hidden. Keep --frame-bg and
-     --toolbar-bg opaque so tabs, pinned cards, indent lines, context menus,
-     popups, and subpanels stay solid and glitch-free. */
-  @media -moz-pref("shyfox.enable.transparency") and -moz-pref("browser.tabs.allow_transparent_browser") {
-    :root,
-    :root body,
-    :root:not(:has(#root.root)),
-    :root:not(:has(#root.root)) body,
-    #root_container,
-    #root.root,
-    .NavigationBar,
-    .PinnedTabsBar,
-    .ProcessingTabs,
-    .SubListTitle {
-      background-color: transparent !important;
-    }
-
-    .TabsPanel .new-tab-btns::after {
-      background-color: transparent !important;
-      box-shadow: none !important;
-    }
-  }
-
   #root.root {
     --frame-bg: var(--toolbar-bg) !important;
     --general-border-radius: var(--rounding) !important;
@@ -147,13 +121,15 @@ Styles for Sidebery extension
 
   /* shadow, outline and background */
   .Tab[data-pin="true"] .body {
-    border: 1px solid var(--s-frame-bg) !important;
+    border: 1px solid transparent !important;
     background-color: var(--toolbar-bg) !important;
   }
 
-  /* selected tab outline */
-  .Tab[data-pin="true"][data-active="true"] .body 
-  {border: 1px solid var(--s-frame-fg) !important;}
+  /* selected tab outline (follows Firefox theme tab_line / Tab Highlight) */
+  .Tab[data-pin="true"][data-active="true"] .body {
+    border: 1px solid var(--s-act-el-border, var(--s-frame-fg)) !important;
+    box-shadow: none !important;
+  }
 
   /* remove bottom margin */
   .PinnedTabsBar {margin-bottom: 0px !important;}
@@ -195,6 +171,37 @@ Styles for Sidebery extension
     &::after{
       top: calc(var(--rounding) / 4 + 3px) !important;
       right: calc(var(--rounding) / 4 + 3px) !important; 
+    }
+  }
+
+  /* When both shyfox.enable.transparency and browser.tabs.allow_transparent_browser
+     are enabled, make Sidebery's canvas background, regular/active tabs, and
+     pinned tab tiles transparent so the main window's translucent <body> shows
+     through when docked — and the opaque flyout .sidebar-browser-stack shows
+     through when hidden. Keep --frame-bg, --toolbar-bg, nav/new-tab/bottom
+     buttons, indent lines, active outlines, hover states, context menus,
+     popups, and subpanels opaque and glitch-free. Placed at the end so it
+     wins cleanly over the resting pinned-tab background rule above. */
+  @media -moz-pref("shyfox.enable.transparency") and -moz-pref("browser.tabs.allow_transparent_browser") {
+    :root,
+    :root body,
+    :root:not(:has(#root.root)),
+    :root:not(:has(#root.root)) body,
+    #root_container,
+    #root.root,
+    .NavigationBar,
+    .PinnedTabsBar,
+    .ProcessingTabs,
+    .SubListTitle,
+    #root.root .Tab .body,
+    #root.root .Tab[data-active="true"] .body,
+    #root.root .Tab[data-pin="true"] .body {
+      background-color: transparent !important;
+    }
+
+    .TabsPanel .new-tab-btns::after {
+      background-color: transparent !important;
+      box-shadow: none !important;
     }
   }
 
