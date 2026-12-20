@@ -12,6 +12,12 @@ Values of these variables can be changed safely and most likely nothing will bre
 :root, #screenshots-component *{
   /* accent color */
   --shy-accent-color: #5e81ac;
+
+  /* cold-start first-paint background before dynamic themes (Firefox Color / Sidebery) load */
+  --shy-first-paint-bg: #2e3440;
+
+  /* background opacity when shyfox.enable.transparency is enabled */
+  --shy-bg-opacity: 90%;
   
   /* window border thickness and size of many margins */
   --margin: 0.8rem;
@@ -85,6 +91,14 @@ Reserved values and all sorts of dynamic variables. You should not touch them.
   --tb-solid: linear-gradient(var(--tb-col), var(--tb-col)), var(--bg-col);                            /* opaque single-layer toolbar surface */
   --bt-col: var(--toolbarbutton-icon-fill);                           /* text or icons      */
   --pp-col: var(--panel-background-color, var(--arrowpanel-background, var(--tb-col)));                             /* popup color        */
+
+  /* optional 90% translucent main window background (toggle via shyfox.enable.transparency);
+     only the window frame / docked sidebar background becomes translucent — all flyouts,
+     popups, dialogs, buttons, icons, and text stay 100% opaque */
+  --shy-window-bg: var(--bg-col);
+  @media -moz-pref("shyfox.enable.transparency") {
+    --shy-window-bg: color-mix(in srgb, var(--bg-col) var(--shy-bg-opacity), transparent);
+  }
   
   /* dynamic opacity */
   --dyn-opct: 1;

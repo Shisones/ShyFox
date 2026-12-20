@@ -17,10 +17,14 @@
   }
 }
 
-/* The blank document a browser tab starts with. Use neutral dark charcoal
-   in dark mode so it never flashes white or purple-tinted #2b2a33. */
+/* The blank document a browser tab starts with. Match --shy-first-paint-bg
+   so startup tabs and the sidebar never flash a different shade before
+   dynamic themes finish loading. */
 @-moz-document url("about:blank") {
   @media (prefers-color-scheme: dark) {
-    html, body { background-color: #191919 !important; }
+    html, body { background-color: var(--shy-first-paint-bg, #2e3440) !important; }
+  }
+  @media -moz-pref("shyfox.enable.transparency") and -moz-pref("browser.tabs.allow_transparent_browser") {
+    html, body { background-color: transparent !important; }
   }
 }

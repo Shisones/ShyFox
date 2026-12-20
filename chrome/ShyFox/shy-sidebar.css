@@ -66,14 +66,12 @@ Styles for sidebar
   }
 }
 
-/* The sidebar page paints the panel. Paint --tb-col on a single layer over
-   #sidebar-box's opaque --bg-col so translucent themes (e.g. rgba toolbar)
-   never stack multiple alpha layers into a lighter grey on first paint. */
-#sidebar {
-  background-color: transparent !important;
-}
+/* Keep inner sidebar layers transparent so #sidebar-box owns the single
+   background layer (var(--bg-col) when docked / on first paint, var(--tb-solid)
+   when floating on hover), preventing stacked alpha or shade mismatches. */
+#sidebar,
 #sidebar-box > .sidebar-browser-stack {
-  background-color: var(--tb-col) !important;
+  background-color: transparent !important;
 }
 
 /* The bookmark bar always sits below the sidebar panel/indication line. */
@@ -137,6 +135,22 @@ Styles for sidebar
     top var(--trans-dur) ease-out,
     width var(--trans-dur) ease-out,
     height var(--trans-dur) ease-out !important;
+}
+
+/* Under shyfox.enable.transparency:
+   - Always-show (docked) sidebar sits over <body>'s single 90% --shy-window-bg
+     layer, so keep #sidebar-box transparent (no double-stacked alpha).
+   - Hidden / clean-mode flyout sidebar must stay 100% opaque (var(--bg-col)),
+     including inside .sidebar-browser-stack so Sidebery's transparent canvas
+     slides and fades as one solid panel with zero webpage bleed-through. */
+@media -moz-pref("shyfox.enable.transparency") {
+  #main-window:not(:is([titlepreface*="᠎"], [titlepreface*="‍"])) #sidebar-box {
+    background-color: transparent !important;
+  }
+
+  #main-window:is([titlepreface*="᠎"], [titlepreface*="‍"]):not([customizing]) #sidebar-box > .sidebar-browser-stack {
+    background-color: var(--bg-col) !important;
+  }
 }
 
 /* drag window by empty space in bookmarks toolbar */

@@ -21,6 +21,13 @@ user_pref("shyfox.enable.context.menu.icons", true);
 user_pref("shyfox.enable.ext.mono.context.icons", true);
 user_pref("shyfox.enable.ext.mono.toolbar.icons", true);
 user_pref("shyfox.larger.context.menu", true);
+user_pref("shyfox.enable.transparency", true);
+
+// Required by Firefox 161 so docked Sidebery and about:blank can render
+// transparently over the main window's 90% translucent background on Linux/KWin
+// (on Windows 11, also enable widget.windows.mica = true).
+user_pref("browser.tabs.allow_transparent_browser", true);
+// user_pref("widget.windows.mica", true);
 
 // === Theme, density & white-flash prevention ===
 user_pref("browser.theme.toolbar-theme", 0);
@@ -30,8 +37,8 @@ user_pref("browser.tabs.inTitlebar", 1);
 
 // Force a dark background in the content viewer itself. This is what paints
 // before a page (or the Sidebery sidebar) has loaded its own background, and
-// is the official pref for the blank-page colour.
-user_pref("browser.display.background_color", "#191919");
+// is the official pref for the blank-page colour (matches --shy-first-paint-bg).
+user_pref("browser.display.background_color", "#2e3440");
 user_pref("browser.display.use_system_colors", false);
 
 // Sidebery ships a light-dark() background based on the content colour scheme.

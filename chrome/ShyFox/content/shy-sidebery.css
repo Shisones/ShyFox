@@ -10,9 +10,44 @@ Styles for Sidebery extension
 
 @-moz-document regexp("^moz-extension://.*?/sidebar/sidebar.html"){ /* wrap start */
 
-  /* Let Sidebery's own light-dark(#eee, #333) first-paint background apply
-     instead of forcing a hardcoded purple #2b2a33 that clashes with neutral
-     dark themes. */
+  /* Override Sidebery's inline :root { background-color: light-dark(#eee, #333) }
+     and #323232 dark fallback during startup before Sidebery mounts #root.root
+     and resolves browser.theme.getCurrent(). Once Firefox Color loads,
+     --s-toolbar-bg takes over live. */
+  :root:not(:has(#root.root)),
+  :root:not(:has(#root.root)) body {
+    background-color: var(--shy-first-paint-bg, #2e3440) !important;
+  }
+
+  #root.root[data-toolbar-color-scheme="dark"] {
+    --toolbar-bg: var(--s-toolbar-bg, var(--shy-first-paint-bg, #2e3440)) !important;
+  }
+
+  /* When both shyfox.enable.transparency and browser.tabs.allow_transparent_browser
+     are enabled, make ONLY Sidebery's canvas background transparent so the main
+     window's 90% <body> shows through when docked — and the opaque flyout
+     .sidebar-browser-stack shows through when hidden. Keep --frame-bg and
+     --toolbar-bg opaque so tabs, pinned cards, indent lines, context menus,
+     popups, and subpanels stay solid and glitch-free. */
+  @media -moz-pref("shyfox.enable.transparency") and -moz-pref("browser.tabs.allow_transparent_browser") {
+    :root,
+    :root body,
+    :root:not(:has(#root.root)),
+    :root:not(:has(#root.root)) body,
+    #root_container,
+    #root.root,
+    .NavigationBar,
+    .PinnedTabsBar,
+    .ProcessingTabs,
+    .SubListTitle {
+      background-color: transparent !important;
+    }
+
+    .TabsPanel .new-tab-btns::after {
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+  }
 
   #root.root {
     --frame-bg: var(--toolbar-bg) !important;

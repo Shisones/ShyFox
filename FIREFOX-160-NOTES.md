@@ -88,13 +88,31 @@ ever replace `chrome/` with a fresh upstream ShyFox download.
 12. **`browser.newtabpage.activity-stream.nova.enabled=false`** in `user.js`
     keeps the classic new-tab DOM that `shy-new-tab.css` targets.
 
-## First-paint, color consistency & opaque overlays
+## First-paint, color consistency, transparency & opaque overlays
 
-- **Eliminated cold-start purple flashes and stacked alpha:** Removed hardcoded
-  `#2b2a33` backgrounds from `webext-panels.xhtml`, `about:blank`,
-  `shy-sidebery.css`, and `user.js`. `webext-panels.xhtml` stays transparent so
-  `#sidebar-box`'s single theme layer paints cleanly, and `about:blank` uses
-  `@media (prefers-color-scheme: dark)` (`#252a33`).
+- **Unified `#2e3440` cold-start first paint (`--shy-first-paint-bg`):**
+  Removed hardcoded `#2b2a33` backgrounds from `webext-panels.xhtml`,
+  `about:blank`, `shy-sidebery.css`, and `user.js`. Before dynamic themes
+  (Firefox Color / Sidebery) finish loading (`:is(:not([lwtheme]), [lwtheme-image])`),
+  the chrome frame, `about:blank`, `browser.display.background_color`, and
+  Sidebery's initial mount all paint `--shy-first-paint-bg` (`#2e3440`), then
+  hand off cleanly to Firefox Color once loaded.
+- **Optional 90% background transparency (`shyfox.enable.transparency`):**
+  When enabled, `:root` stays transparent (preserving Linux/KWin GTK CSD
+  rounded corners and Windows Mica compositing), `body` paints the single
+  `--shy-window-bg` (`color-mix(in srgb, var(--bg-col) var(--shy-bg-opacity), transparent)`)
+  layer, inner chrome containers and docked `#sidebar-box` stay transparent
+  (preventing stacked alpha), and `#tabbrowser-tabpanels::after` drops its
+  25px corner shadow in favor of native `overflow: clip`. With
+  `browser.tabs.allow_transparent_browser = true`, Sidebery's canvas
+  (`#root.root`, `.NavigationBar`, `.PinnedTabsBar`, `.ProcessingTabs`,
+  `.SubListTitle`, `.new-tab-btns::after`) and `about:blank` render
+  transparently over `body` when docked, while Sidebery's `--frame-bg` /
+  `--toolbar-bg` stay opaque so tabs, pinned cards, indent lines, context
+  menus, popups, and subpanels stay solid. All flyouts (including hidden /
+  clean-mode `#sidebar-box > .sidebar-browser-stack`, `#nav-bar`,
+  `#TabsToolbar`, `#PersonalToolbar`, floating `#urlbar`, `findbar`, dialogs,
+  and menus) and all buttons/icons/text remain 100% opaque.
 - **Opaque floating overlays (`--tb-solid`):** Defined
   `--tb-solid: linear-gradient(var(--tb-col), var(--tb-col)), var(--bg-col)` in
   `shy-variables.css` so floating overlays (findbar, floating search, hovered

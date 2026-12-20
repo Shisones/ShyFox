@@ -9,8 +9,21 @@ Area where website is displayed
 
 */
 
-/* set background color */
-:root:not([windowtype="Toolkit:PictureInPicture"]) :is(.browserStack, #browser, .browserContainer) {background: var(--bg-col)}
+/* First-paint fallback before dynamic themes (e.g. Firefox Color) apply:
+   unify the startup frame to --shy-first-paint-bg (#2e3440). Once a solid
+   Firefox Color theme loads (without [lwtheme-image]), Firefox Color owns
+   all colors normally. */
+:root:not([windowtype="Toolkit:PictureInPicture"]):is(:not([lwtheme]), [lwtheme-image]) {
+  --bg-col: var(--shy-first-paint-bg) !important;
+  --toolbar-field-background-color: color-mix(in srgb, var(--shy-first-paint-bg) 82%, black) !important;
+}
+
+/* set background color uniformly across window chrome and content frame so
+   cold-start first paint never splits into mismatched frame vs toolbar shades */
+:root:not([windowtype="Toolkit:PictureInPicture"]),
+:root:not([windowtype="Toolkit:PictureInPicture"]) :is(#navigator-toolbox, .browserStack, #browser, .browserContainer) {
+  background-color: var(--bg-col) !important;
+}
 
 #browser #tabbrowser-tabbox {
   /* shift website content relative to panels */
@@ -23,10 +36,9 @@ Area where website is displayed
   transition: var(--transition) !important;
 }
 
-#browser:not(.browser-toolbox-background) {
-  :root[lwtheme] & {
-    background-image: none !important;
-  }
+:root[lwtheme]:not([windowtype="Toolkit:PictureInPicture"]),
+:root[lwtheme]:not([windowtype="Toolkit:PictureInPicture"]) :is(#navigator-toolbox, #browser:not(.browser-toolbox-background)) {
+  background-image: none !important;
 }
  
 /* completely remove the browser interface in fullscreen videos and popups like login with Google or in a floating Bitwarden window */
@@ -94,6 +106,56 @@ Area where website is displayed
 /* private mode outline */
 #main-window[privatebrowsingmode="temporary"]
 {--outline: 1px solid var(--private-col) !important;}
+
+/* Optional 90% background transparency (shyfox.enable.transparency = true):
+   paint the single translucent --shy-window-bg layer on <body> ONLY so inner
+   chrome containers never double-stack alpha (90% over 90% = 99%), while :root
+   stays transparent for Linux/KWin GTK CSD corners and Windows Mica compositing.
+   All flyouts, popups, dialogs, buttons, icons, and text remain 100% opaque.
+   Placed after the content-frame rules above so #tabbrowser-tabpanels::after's
+   shadow override wins cleanly. */
+@media -moz-pref("shyfox.enable.transparency") {
+  :root:not([windowtype="Toolkit:PictureInPicture"]) {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  :root:not([windowtype="Toolkit:PictureInPicture"]) body {
+    background-color: var(--shy-window-bg) !important;
+    background-image: none !important;
+  }
+
+  :root:not([windowtype="Toolkit:PictureInPicture"]) :is(
+    #navigator-toolbox,
+    #browser,
+    #tabbrowser-tabbox,
+    #tabbrowser-tabpanels,
+    .browserStack,
+    .browserContainer,
+    .browserSidebarContainer
+  ) {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  /* Replace the 25px corner-mask box-shadow with native rounded clipping so
+     the four content-frame corners never double-stack 90% alpha. */
+  #main-window:not([inDOMFullscreen="true"]):not([popup-window], [chromehidden~="toolbar"]):not(
+    :is([titlepreface*="‌"], [titlepreface*="᠎"][titlepreface*="​"])[inFullscreen],
+    [titlepreface*="‍"]:is([sizemode="maximized"], [inFullscreen], [gtktiledwindow="true"])
+  ) {
+    #tabbrowser-tabbox,
+    #tabbrowser-tabpanels,
+    #tabbrowser-tabpanels .browserContainer {
+      overflow: clip !important;
+      border-radius: var(--big-rounding) !important;
+    }
+
+    #tabbrowser-tabpanels::after {
+      box-shadow: none !important;
+    }
+  }
+}
 
 /* drag window using border (skip PiP windows — fixes Naezr/198) */
 :root:not([windowtype="Toolkit:PictureInPicture"]) {

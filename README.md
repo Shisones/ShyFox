@@ -67,7 +67,8 @@ Patches (not in upstream Naezr ShyFox 3.8.1):
 - Fixed remaining stale pre-Nova selectors and typos: replaced `[breakout][breakout-extend]` with `:is([focused], [open])` (fixes clean-mode floating URL bar pointer-events), switched `#downloads-button[progress="true"]` to `[progress]` with `0%` fallback, fixed invalid `margin: none` and missing `.` selector in `shy-about.css`, closed stray comment / double semicolon in `shy-global.css`, and removed dead upstream extension UUID in `shy-global-content.css`
 
 **Sidebar, Sidebery & First-paint polish**
-- Eliminated cold-start first-paint color clashes and translucent overlay bleed: removed hardcoded `#2b2a33` purple flashes in `webext-panels.xhtml`, `about:blank`, `shy-sidebery.css`, and `user.js`; stopped stacking translucent `--tb-col` across nested sidebar/bookmarks layers; and added `--tb-solid` (`linear-gradient(var(--tb-col), var(--tb-col)), var(--bg-col)`) so floating overlays (findbar, floating search, hovered navbar/toolbar/bookmarks, statuspanel, menubar, dialogs, notifications) stay opaque on translucent-toolbar themes
+- Unified cold-start first-paint color (`--shy-first-paint-bg: #2e3440`): before dynamic themes (Firefox Color / Sidebery) finish loading, the window frame, toolbars, `about:blank`, `user.js` (`browser.display.background_color`), and Sidebery's initial mount all paint `#2e3440` uniformly, then hand off cleanly to Firefox Color once loaded; also removed hardcoded `#2b2a33` purple flashes, stopped stacking translucent `--tb-col` across nested sidebar/bookmarks layers, and added `--tb-solid` (`linear-gradient(var(--tb-col), var(--tb-col)), var(--bg-col)`) so floating overlays (findbar, floating search, hovered navbar/toolbar/bookmarks, statuspanel, menubar, dialogs, notifications) stay opaque on translucent-toolbar themes
+- Optional `shyfox.enable.transparency` toggle (`about:config`): gives the main window chrome background and always-shown (docked) Sidebery canvas a single-layer `90%` opacity (`--shy-bg-opacity` in `shy-variables.css`, no double-stacked alpha or 4-corner darkening) for Linux/KWin compositing and Windows Mica, while keeping all flyouts (hidden panels, clean-mode flyouts, floating search, findbar, popups, dialogs), buttons, icons, and text `100%` opaque (pair with `browser.tabs.allow_transparent_browser = true` for Sidebery transparency, plus `widget.windows.mica = true` on Windows)
 - Dropped the sidebar-wide drag strip on every platform when the sidebar is shown so always-shown Sidebery stays clickable (including on Windows)
 - Placed the bookmarks toolbar behind the hidden sidebar indicator line
 - Sidebery pinned tabs: centered enlarged favicons, sized tiles from panel width (fixing scrollbar drift), and showed only the audio icon on pinned tabs
@@ -405,6 +406,7 @@ Settings that can be toggled via [about:config](https://support.mozilla.org/kb/a
 | `shyfox.enable.context.menu.icons` | Many context menu items get icons** | No icons in context menus |
 | `shyfox.fill.accent.with.icons.fill.color` | Attempts to use icon fill color as accent | Using hardcoded accent |
 | `shyfox.force.native.controls` (Linux only) | Attempts to use system theme for `min` `max` `close` buttons  | Adwaita icons used |
+| `shyfox.enable.transparency` | Browser chrome & docked Sidebery backgrounds use `90%` opacity (`--shy-bg-opacity`); flyouts, buttons, icons, and text stay `100%` opaque*** | `100%` opaque backgrounds |
 
 <details><summary>* - Supported extensions</summary>
    
@@ -428,6 +430,8 @@ Settings that can be toggled via [about:config](https://support.mozilla.org/kb/a
 </details>
 
 ** - On macOS you need to disable native context menus to see icons. `widget.macos.native-context-menus` => `false`
+
+*** - For docked Sidebery and `about:blank` to render transparently over the window background, also set `browser.tabs.allow_transparent_browser` => `true` and restart Firefox (Linux/KWin uses the desktop compositor; on Windows 11, also enable `widget.windows.mica` => `true`). Opacity level can be tuned via `--shy-bg-opacity` in `chrome/ShyFox/shy-variables.css`.
 
 ## Overview
 
