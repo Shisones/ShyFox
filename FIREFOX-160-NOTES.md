@@ -97,7 +97,7 @@ ever replace `chrome/` with a fresh upstream ShyFox download.
   the chrome frame, `about:blank`, `browser.display.background_color`, and
   Sidebery's initial mount all paint `--shy-first-paint-bg` (`#2e3440`), then
   hand off cleanly to Firefox Color once loaded.
-- **Optional background transparency (`shyfox.enable.transparency` + `shyfox.transparency`):**
+- **Optional background transparency & frosted flyout blur (`shyfox.enable.transparency` + `shyfox.transparency`):**
   When `shyfox.enable.transparency` is `true`, `:root` stays transparent
   (preserving Linux/KWin GTK CSD rounded corners and Windows Mica compositing),
   `body` paints the single `--shy-window-bg`
@@ -105,19 +105,25 @@ ever replace `chrome/` with a fresh upstream ShyFox download.
   layer whose level is controlled live via integer `shyfox.transparency`
   (`0`–`100`, `0` = fully transparent, `100` = opaque, default `90`), inner
   chrome containers and docked `#sidebar-box` stay transparent (preventing
-  stacked alpha), and `#tabbrowser-tabpanels::after` drops its 25px corner
-  shadow in favor of native `overflow: clip`. With
-  `browser.tabs.allow_transparent_browser = true`, Sidebery's canvas
-  (`#root.root`, `.NavigationBar`, `.PinnedTabsBar`, `.ProcessingTabs`,
-  `.SubListTitle`, `.new-tab-btns::after`), regular/active tabs, pinned tab
-  tiles, and `about:blank` render transparently over `body` when docked
+  stacked alpha), and the content frame & Split View panes use an integer `1px`
+  padding ring with a single `11px` inner `overflow: clip` and a single
+  unclipped `1px` `12px` border on `::after` (clearing Firefox 161's native
+  `2px` Split View focus outline) for smooth, zero-bleed corners. In-window
+  flyouts (hidden `#nav-bar` via `::after` so `position: fixed` right-toolbar
+  buttons stay anchored to the viewport, `#TabsToolbar`, `#PersonalToolbar`,
+  hidden `#sidebar-box`, `findbar`, `#statuspanel-label`, active
+  `#toolbar-menubar`, `.dialogBox`, `notification-message`, `split-view-footer`)
+  paint single-layer `--shy-flyout-bg` with `backdrop-filter: blur(40px)`
+  (`--shy-flyout-blur`). With `browser.tabs.allow_transparent_browser = true`,
+  Sidebery's canvas (`#root.root`, `.NavigationBar`, `.PinnedTabsBar`,
+  `.ProcessingTabs`, `.SubListTitle`, `.new-tab-btns::after`), regular/active
+  tabs, and pinned tab tiles render transparently over `body` when docked
   (pinned tabs use a transparent resting border and follow Firefox's `tab_line`
-  via `--s-act-el-border` when active), while Sidebery's `--frame-bg` /
-  `--toolbar-bg`, non-pinned buttons, indent lines, context menus, popups, and
-  subpanels stay solid. All flyouts (including hidden / clean-mode
-  `#sidebar-box > .sidebar-browser-stack`, `#nav-bar`, `#TabsToolbar`,
-  `#PersonalToolbar`, floating `#urlbar`, `findbar`, dialogs, and menus) and all
-  buttons/icons/text remain 100% opaque.
+  via `--s-act-el-border` when active), while `#tabbrowser-tabpanels
+  browser[type="content"]` keeps a white backing so unstyled webpages stay
+  readable (`about:blank` stays `#2e3440`, dark `color-scheme` meta pages keep
+  dark `Canvas`). Floating `#urlbar`/`.urlbarView`, OS popups/menus, and all
+  non-pinned buttons/icons/text remain 100% opaque.
 - **Opaque floating overlays (`--tb-solid`):** Defined
   `--tb-solid: linear-gradient(var(--tb-col), var(--tb-col)), var(--bg-col)` in
   `shy-variables.css` so floating overlays (findbar, floating search, hovered

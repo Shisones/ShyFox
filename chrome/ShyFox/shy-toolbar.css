@@ -276,7 +276,11 @@ Tab bar has been transformed into vertical toolbar on the right side of the wind
       width: calc(var(--toolbar-button-wdt) + 4px) !important;
       padding-right: 0px !important;
       
-      background: var(--tb-solid) !important;
+      background: var(--shy-flyout-bg) !important;
+      
+      @media -moz-pref("shyfox.enable.transparency") {
+        backdrop-filter: blur(var(--shy-flyout-blur)) !important;
+      }
       
       border: var(--outline) !important;
       outline: var(--shadow) !important;

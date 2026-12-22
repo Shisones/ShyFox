@@ -19,6 +19,10 @@ Values of these variables can be changed safely and most likely nothing will bre
   /* default background opacity when shyfox.enable.transparency is enabled;
      override live via about:config int `shyfox.transparency` (0-100) */
   --shy-bg-opacity: 90%;
+
+  /* frosted-glass blur radius for in-window flyouts when transparency is on
+     (40px Gaussian closely matches KWin Better Blur DX BlurStrength=9) */
+  --shy-flyout-blur: 40px;
   
   /* window border thickness and size of many margins */
   --margin: 0.8rem;
@@ -93,12 +97,13 @@ Reserved values and all sorts of dynamic variables. You should not touch them.
   --bt-col: var(--toolbarbutton-icon-fill);                           /* text or icons      */
   --pp-col: var(--panel-background-color, var(--arrowpanel-background, var(--tb-col)));                             /* popup color        */
 
-  /* optional 90% translucent main window background (toggle via shyfox.enable.transparency);
-     only the window frame / docked sidebar background becomes translucent — all flyouts,
-     popups, dialogs, buttons, icons, and text stay 100% opaque */
+  /* optional translucent window & flyout backgrounds (toggle via
+     shyfox.enable.transparency; level 0-100 via shyfox.transparency) */
   --shy-window-bg: var(--bg-col);
+  --shy-flyout-bg: var(--tb-solid);
   @media -moz-pref("shyfox.enable.transparency") {
     --shy-window-bg: color-mix(in srgb, var(--bg-col) var(--shy-bg-opacity), transparent);
+    --shy-flyout-bg: color-mix(in srgb, var(--tb-col) var(--shy-bg-opacity), transparent);
   }
   
   /* dynamic opacity */

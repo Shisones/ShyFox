@@ -75,7 +75,12 @@ findbar{
   .findbar-find-previous {right: calc(var(--findbar-pad) + (var(--fndbr-btn-wdt) + var(--fndbr-btn-gap)) * 2);}
   
   /* some design */
-  background: var(--tb-solid) !important;
+  background: var(--shy-flyout-bg) !important;
+  @media -moz-pref("shyfox.enable.transparency") {
+    &:not([hidden]) {
+      backdrop-filter: blur(var(--shy-flyout-blur)) !important;
+    }
+  }
   transition: var(--transition) !important;
   & > * {opacity: var(--dyn-opct);}
   

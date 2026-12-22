@@ -137,19 +137,14 @@ Styles for sidebar
     height var(--trans-dur) ease-out !important;
 }
 
-/* Under shyfox.enable.transparency:
-   - Always-show (docked) sidebar sits over <body>'s single 90% --shy-window-bg
-     layer, so keep #sidebar-box transparent (no double-stacked alpha).
-   - Hidden / clean-mode flyout sidebar must stay 100% opaque (var(--bg-col)),
-     including inside .sidebar-browser-stack so Sidebery's transparent canvas
-     slides and fades as one solid panel with zero webpage bleed-through. */
+/* Under shyfox.enable.transparency, keep docked #sidebar-box transparent over
+   <body>'s single translucent --shy-window-bg layer (no double-stacked alpha).
+   Hidden / clean-mode flyout #sidebar-box owns its own single translucent +
+   backdrop-filter layer in the hover block below while .sidebar-browser-stack
+   stays transparent behind Sidebery. */
 @media -moz-pref("shyfox.enable.transparency") {
   #main-window:not(:is([titlepreface*="᠎"], [titlepreface*="‍"])) #sidebar-box {
     background-color: transparent !important;
-  }
-
-  #main-window:is([titlepreface*="᠎"], [titlepreface*="‍"]):not([customizing]) #sidebar-box > .sidebar-browser-stack {
-    background-color: var(--bg-col) !important;
   }
 }
 
@@ -365,9 +360,13 @@ Styles for sidebar
         + 1px
       ) !important;
       
-      background-color: var(--bg-col) !important;
+      background-color: var(--shy-window-bg) !important;
       border: var(--outline) !important;
       outline: var(--shadow) !important;
+
+      @media -moz-pref("shyfox.enable.transparency") {
+        backdrop-filter: blur(var(--shy-flyout-blur)) !important;
+      }
             
       &::after{opacity: 0}
       
@@ -376,7 +375,10 @@ Styles for sidebar
 
     /* the bookmarks toolbar is a theme panel, not a Sidebery panel */
     #PersonalToolbar {
-      background: var(--tb-solid) !important;
+      background: var(--shy-flyout-bg) !important;
+      @media -moz-pref("shyfox.enable.transparency") {
+        backdrop-filter: blur(var(--shy-flyout-blur)) !important;
+      }
       /* opaque instantly on the way in; the hidden state owns the fade out */
       transition:
         background-color 0s,

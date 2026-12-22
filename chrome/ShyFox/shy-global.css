@@ -15,6 +15,7 @@ Area where website is displayed
    all colors normally. */
 :root:not([windowtype="Toolkit:PictureInPicture"]):is(:not([lwtheme]), [lwtheme-image]) {
   --bg-col: var(--shy-first-paint-bg) !important;
+  --tb-col: var(--shy-first-paint-bg) !important;
   --toolbar-field-background-color: color-mix(in srgb, var(--shy-first-paint-bg) 82%, black) !important;
 }
 
@@ -138,21 +139,43 @@ Area where website is displayed
     background-image: none !important;
   }
 
-  /* Replace the 25px corner-mask box-shadow with native rounded clipping so
-     the four content-frame corners never double-stack 90% alpha. */
+  /* Replace the 25px corner-mask box-shadow with a single clean rounded clip
+     on #tabbrowser-tabpanels inside an exact integer 1px padding ring, and draw
+     the single unclipped 1px rounded border on #tabbrowser-tabbox::after
+     (integer 12px outer / 11px inner radius — no half-pixel rounding, no
+     double-clipped arc, no white corner bleed). Skip during Split View. */
   #main-window:not([inDOMFullscreen="true"]):not([popup-window], [chromehidden~="toolbar"]):not(
     :is([titlepreface*="‌"], [titlepreface*="᠎"][titlepreface*="​"])[inFullscreen],
     [titlepreface*="‍"]:is([sizemode="maximized"], [inFullscreen], [gtktiledwindow="true"])
   ) {
-    #tabbrowser-tabbox,
-    #tabbrowser-tabpanels,
-    #tabbrowser-tabpanels .browserContainer {
-      overflow: clip !important;
-      border-radius: var(--big-rounding) !important;
-    }
+    #tabbrowser-tabbox:not(:has(#tabbrowser-tabpanels > .split-view-panel.split-view-panel-active)) {
+      border: none !important;
+      outline: none !important;
+      padding: 1px !important;
+      box-sizing: border-box !important;
+      border-radius: 12px !important;
+      overflow: visible !important;
 
-    #tabbrowser-tabpanels::after {
-      box-shadow: none !important;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 12px !important;
+        border: var(--outline) !important;
+        outline: none !important;
+        box-sizing: border-box !important;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      #tabbrowser-tabpanels {
+        overflow: clip !important;
+        border-radius: 11px !important;
+      }
+
+      #tabbrowser-tabpanels::after {
+        display: none !important;
+      }
     }
   }
 }
@@ -231,7 +254,10 @@ Area where website is displayed
   border-radius: var(--big-rounding) !important;
   margin: 0 !important;
   
-  background: var(--tb-solid) !important;
+  background: var(--shy-flyout-bg) !important;
+  @media -moz-pref("shyfox.enable.transparency") {
+    backdrop-filter: blur(var(--shy-flyout-blur)) !important;
+  }
   color: var(--bt-col) !important;
   
   border: var(--outline) !important;
@@ -284,7 +310,10 @@ Styles for dialogs e.g. "confirm deleting extension"
 .dialogBox {
   border-radius: var(--big-rounding) !important;
   border: var(--outline) !important;
-  background: var(--tb-solid) !important;
+  background: var(--shy-flyout-bg) !important;
+  @media -moz-pref("shyfox.enable.transparency") {
+    backdrop-filter: blur(var(--shy-flyout-blur)) !important;
+  }
 }
 
 .dialogTemplate{
@@ -544,7 +573,10 @@ Sometimes Firefox shows notifications at the top of the window suggesting, for e
   
   notification-message{
     border-radius: var(--big-rounding) !important;
-    background: var(--tb-solid) !important;
+    background: var(--shy-flyout-bg) !important;
+    @media -moz-pref("shyfox.enable.transparency") {
+      backdrop-filter: blur(var(--shy-flyout-blur)) !important;
+    }
     color: var(--bt-col) !important;
     
     &::before {display: none !important;}
@@ -586,7 +618,7 @@ File Edit View History Bookmarks Tools Help
     left: calc(var(--left-margin) + var(--margin) / 2);
     
     border-radius: var(--rounding);
-    background: var(--tb-solid) !important;
+    background: var(--shy-flyout-bg) !important;
     & > * {opacity: var(--dyn-opct);}
     
     /* outline only when visible */
@@ -594,6 +626,9 @@ File Edit View History Bookmarks Tools Help
       max-height: none !important;
       border: var(--outline) !important;
       outline: var(--shadow) !important;
+      @media -moz-pref("shyfox.enable.transparency") {
+        backdrop-filter: blur(var(--shy-flyout-blur)) !important;
+      }
     }
   }
 

@@ -68,29 +68,59 @@ restores the normal border even while a Split View stays open in another tab.
 
 #tabbrowser-tabbox:has(#tabbrowser-tabpanels > .split-view-panel.split-view-panel-active) {
   border: none !important;
+  overflow: visible !important;
 }
 
+#tabbrowser-tabbox:has(#tabbrowser-tabpanels > .split-view-panel.split-view-panel-active)::after,
 #tabbrowser-tabpanels:has(> .split-view-panel.split-view-panel-active)::after {
   display: none !important;
 }
 
 #tabbrowser-tabpanels[splitview] .split-view-panel.split-view-panel-active {
+  position: relative !important;
   margin: 0 !important;
-  border-radius: var(--big-rounding) !important;
+  padding: 1px !important;
+  box-sizing: border-box !important;
+  border-radius: 12px !important;
+  overflow: visible !important;
+}
+
+/* Draw a single strict 1px rounded border on the unclipped .split-view-panel
+   wrapper above the 1px-inset single-clipped .browserContainer (12px outer /
+   11px inner integer radius). Clear Firefox 161's native 2px focus outline
+   on .deck-selected::after so sides and corners are identically 1px. */
+#tabbrowser-tabpanels[splitview] .split-view-panel.split-view-panel-active::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: 12px !important;
+  border: var(--outline) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-sizing: border-box !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+#tabbrowser-tabpanels[splitview] .split-view-panel.split-view-panel-active.deck-selected::after {
+  border: 1px solid var(--shy-color) !important;
+  outline: none !important;
 }
 
 #tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer {
-  border: var(--outline) !important;
-  border-radius: var(--big-rounding) !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+  border: none !important;
+  outline: none !important;
+  border-radius: 11px !important;
   overflow: clip !important;
 }
 
-#tabbrowser-tabpanels[splitview] .split-view-panel.deck-selected > .browserContainer {
-  border: 1px solid var(--shy-color) !important;
-}
-
 split-view-footer {
-  background: var(--tb-solid) !important;
+  background: var(--shy-flyout-bg) !important;
+  @media -moz-pref("shyfox.enable.transparency") {
+    backdrop-filter: blur(var(--shy-flyout-blur)) !important;
+  }
   color: var(--bt-col) !important;
   fill: var(--bt-col) !important;
   border-block-start: var(--outline) !important;
