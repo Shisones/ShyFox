@@ -180,17 +180,15 @@ Area where website is displayed
   }
 }
 
-/* Firefox's browser.tabs.allow_transparent_browser (needed for docked Sidebery
-   transparency) also adds transparent="true" to every web tab's <browser
-   type="content">, which causes websites without an explicit background-color
-   to show the dark/translucent window chrome behind dark text. Paint a crisp
-   white backing strictly inside content <browser> elements (clipped inside the
-   rounded content frame, never touching chrome or Sidebery); about:blank and
-   dark-scheme pages paint their own dark background over it. */
-@media -moz-pref("browser.tabs.allow_transparent_browser") {
-  :root:not([windowtype="Toolkit:PictureInPicture"]) #tabbrowser-tabpanels browser[type="content"] {
-    background-color: #ffffff !important;
-  }
+/* Keep the content-viewport backing #252a33 before pages paint (startup,
+   new tabs, navigations, and resize lag) so nothing ever flashbangs white.
+   Unstyled light pages get their native Canvas (#ffffff) inside <html> via
+   userContent.css without touching <svg> logos, data: icons, or Sidebery. */
+:root:not([windowtype="Toolkit:PictureInPicture"]):not([privatebrowsingmode="temporary"]) {
+  --tabpanel-background-color: #252a33 !important;
+}
+:root:not([windowtype="Toolkit:PictureInPicture"]) #tabbrowser-tabpanels browser[type="content"] {
+  background-color: #252a33 !important;
 }
 
 /* drag window using border (skip PiP windows — fixes Naezr/198) */
