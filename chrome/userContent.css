@@ -28,14 +28,13 @@
 
 /* When browser.tabs.allow_transparent_browser is enabled (for docked Sidebery
    transparency), Gecko skips painting the default Canvas background behind
-   content tabs. Restore Canvas on <html> ONLY (never :root and never data:,
-   so <svg> logos and data:image/svg+xml icons stay transparent). Normal
-   user-origin lets any page's own background override it, while chrome
-   <browser type="content"> stays dark/transparent so startup and page loads
-   never flashbang white. */
+   content tabs. Only restore native Canvas on <html> when the page explicitly
+   declares dark color-scheme support (keeping dark Canvas without breaking CSS
+   body-to-canvas propagation on body-styled dark sites); unstyled light pages
+   get their white backing from shy-global.css after load completes. */
 @media -moz-pref("browser.tabs.allow_transparent_browser") {
   @-moz-document url-prefix("http://"), url-prefix("https://"), url-prefix("file://") {
-    html:not(:has(> body[bgcolor])) {
+    html:has(> head > meta[name="color-scheme" i][content*="dark" i]) {
       background-color: Canvas;
     }
   }
